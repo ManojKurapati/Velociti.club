@@ -3,8 +3,6 @@
  * Add a product by adding an object to `products`; the page, anchor pills,
  * Home teaser and chat answers pick it up.
  */
-import type { RunLogLine } from "./solutions";
-
 export type Product = {
   id: string;
   name: string;
@@ -15,13 +13,14 @@ export type Product = {
   /** Short line for cards and the Home teaser. */
   summary: string;
   capabilities: { title: string; body: string }[];
-  /** "What you can ask / what it does" examples. */
-  examples: string[];
+  /** Questions for the self-typing Ask demo, each with a short illustrative answer. */
+  examples: { q: string; a: string; sources: string[] }[];
+  /** Which signature visual leads the section. */
+  visual: "weave" | "ask";
   connects: string[];
-  panel: { title: string; agent: string; lines: RunLogLine[] };
   cta: { label: string; href: string };
   /** Optional: the problems the product removes, as before → after. */
-  pillars?: { eyebrow: string; title: string; items: { name: string; problem: string; fix: string }[] };
+  pillars?: { eyebrow: string; title: string; items: { name: string; visual: "clean" | "live" | "foreseen"; problem: string; fix: string }[] };
   /** Optional: the named agents inside the product. */
   team?: { eyebrow: string; title: string; lead: string; members: { name: string; role: string; does: string[] }[] };
   /** Optional: trust commitments specific to the product. */
@@ -36,7 +35,7 @@ export const productsPage = {
   hero: {
     eyebrow: "Products",
     title: "Two products. One governed foundation.",
-    lead: "Fabrik runs how your company works. FiBr runs how your company thinks about money. Both sit on the systems you already use, and both ship with the approvals, audit logs and evals behind every Velociti deployment.",
+    lead: "Fabrik runs how your company works. FiBr runs how your company thinks about money. Both sit on the systems you already use.",
   },
   illustrativeLabel: "Illustrative",
   together: {
@@ -61,7 +60,8 @@ export const products: Product[] = [
     name: "Fabrik",
     category: "Operations fabric",
     tagline: "The operations fabric of your company, with your culture woven in.",
-    lead: "Fabrik connects the systems, workflows and people that run your business into one living fabric. It doesn't just move work from step to step. It carries how your company likes to work — its values, standards and rituals — into every hand-off, approval and decision.",
+    lead: "Fabrik weaves your systems, workflows and people into one living fabric, and carries how your company likes to work into every hand-off, approval and decision.",
+    visual: "weave",
     summary: "Your company's operations fabric, with culture woven in.",
     capabilities: [
       { title: "One fabric across your systems", body: "Connects ERP, CRM, HR, ticketing and documents so work flows end to end without re-keying or chasing." },
@@ -72,23 +72,11 @@ export const products: Product[] = [
       { title: "A live view of operations", body: "See what is moving, what is stuck and why, across every team, with a full audit trail behind it." },
     ],
     examples: [
-      "\u201cWhat is blocking the onboarding of our new supplier?\u201d",
-      "\u201cHow do we normally handle a rush order from a key account?\u201d",
-      "\u201cWho needs to approve this, and what do our principles say?\u201d",
+      { q: "What is blocking the onboarding of our new supplier?", a: "One step. A second quote is missing, and it is with the Category Lead.", sources: ["Procurement workflow", "Sourcing principle"] },
+      { q: "How do we normally handle a rush order from a key account?", a: "The ops lead approves the same day and the account owner calls the customer.", sources: ["Rush-order playbook", "Past decisions"] },
+      { q: "Who needs to approve this, and what do our principles say?", a: "Finance and the Category Lead. The principle: two quotes above the threshold.", sources: ["Approval matrix", "Company principles"] },
     ],
     connects: ["ERP", "CRM", "HRIS", "Ticketing", "Slack & Teams", "SharePoint & Drive"],
-    panel: {
-      title: "supplier-onboarding.run",
-      agent: "fabrik · operations fabric",
-      lines: [
-        { t: "09:12:04", level: "info", text: "New supplier request from Procurement · 6 steps in the fabric" },
-        { t: "09:12:06", level: "act", text: "Collected documents · compliance checks passed" },
-        { t: "09:12:09", level: "info", text: "Principle applied: \u201cTwo quotes above threshold\u201d · 1 quote missing" },
-        { t: "09:12:10", level: "wait", text: "Exception routed to Category Lead with context and options" },
-        { t: "09:41:30", level: "ok", text: "Approved with note · supplier created in ERP" },
-        { t: "09:41:31", level: "ok", text: "Requester and team notified · playbook updated with the decision" },
-      ],
-    },
     cta: { label: "See Fabrik in action", href: "/contact" },
   },
   {
@@ -96,15 +84,16 @@ export const products: Product[] = [
     name: "FiBr",
     category: "Financial brain",
     tagline: "Your financial brain.",
-    lead: "FiBr gathers your financial data, keeps it clean and live, and forecasts from it. It reads the systems you already use, learns how your group actually works — entities, currencies, chart of accounts, rules and policies — and gives you books you can trust and a forecast you can act on.",
+    lead: "FiBr gathers your financial data, keeps it clean and live, and forecasts from it. Books you can trust, and a forecast you can act on.",
+    visual: "ask",
     summary: "Your company's financial brain: clean books, a live view of profit and cash, and a forecast you can trust.",
     pillars: {
       eyebrow: "The problem",
       title: "Finance has three blind spots: the mess, the lag and the guess.",
       items: [
-        { name: "Clean", problem: "Your data is a mess. Ten versions of the truth, rebuilt by hand every month.", fix: "FiBr cleans and reconciles everything that already happened: bank, ledger and intercompany, in one clean ledger." },
-        { name: "Live", problem: "Your data isn't being captured. Things happen every minute; the books catch up once a month.", fix: "FiBr captures every transaction as it happens, so your books are always live." },
-        { name: "Foreseen", problem: "Your forecasts don't hold up. Built on messy, late data, a forecast is just a guess.", fix: "FiBr forecasts cash and P&L on data you can trust." },
+        { name: "Clean", visual: "clean", problem: "Ten versions of the truth, rebuilt by hand every month.", fix: "Everything that already happened, reconciled into one clean ledger." },
+        { name: "Live", visual: "live", problem: "Things happen every minute. The books catch up once a month.", fix: "Every transaction captured the moment it happens." },
+        { name: "Foreseen", visual: "foreseen", problem: "Built on messy, late data, a forecast is just a guess.", fix: "Cash and P&L forecast on numbers you can trust." },
       ],
     },
     capabilities: [
@@ -121,7 +110,7 @@ export const products: Product[] = [
     team: {
       eyebrow: "Teammates",
       title: "Five AI agents doing the financial engineering.",
-      lead: "Each Teammate owns one part of the work and hands it to the next. They share memory and context, stay inside guardrails, and all of them answer to you.",
+      lead: "Each Teammate owns one part of the work and hands it to the next. All of them answer to you.",
       members: [
         { name: "Reconciler", role: "Turns everything that already happened into one clean ledger.", does: ["Matches bank, ledger and card lines", "Ties out intercompany across entities", "Flags what doesn't match, and says why"] },
         { name: "Recorder", role: "Captures every transaction the moment it happens.", does: ["Reads invoices from email and WhatsApp", "Picks up payments from Stripe, Shopify and the bank", "Prepares each entry for your approval"] },
@@ -140,23 +129,11 @@ export const products: Product[] = [
       ],
     },
     examples: [
-      "\u201cWhy did margin drop last month?\u201d",
-      "\u201cWhat does cash look like over the next 13 weeks?\u201d",
-      "\u201cWhich receipts are still unmatched, and why?\u201d",
+      { q: "Why did margin drop last month?", a: "Freight costs rose. Two entities changed carriers.", sources: ["Supplier invoices", "Bank lines"] },
+      { q: "What does cash look like over the next 13 weeks?", a: "Positive throughout. The low point comes after the quarterly tax payment.", sources: ["Cash forecast", "Open payables"] },
+      { q: "Which receipts are still unmatched, and why?", a: "Four, all from one customer who paid several invoices in a single transfer.", sources: ["Bank feed", "Open receivables"] },
     ],
     connects: ["NetSuite", "Business Central", "QuickBooks Online", "Xero", "Zoho Books", "Tally", "Excel", "Finance inbox", "WhatsApp", "Bank feeds", "Stripe", "Shopify"],
-    panel: {
-      title: "ask-fibr.run",
-      agent: "fibr · read-only · human approves every posting",
-      lines: [
-        { t: "08:30:01", level: "info", text: "Question: \u201cWhy did margin drop last month?\u201d" },
-        { t: "08:30:02", level: "act", text: "Analyst is reading the books across 3 entities" },
-        { t: "08:30:04", level: "ok", text: "Freight costs rose. Two entities changed carriers." },
-        { t: "08:30:04", level: "info", text: "Answer traced to source · supplier invoices and bank lines linked" },
-        { t: "08:30:05", level: "act", text: "Forecaster updated the cash and P&L forecast" },
-        { t: "08:30:06", level: "wait", text: "1 accrual prepared → waiting for sign-off (Controller)" },
-      ],
-    },
     cta: { label: "See FiBr on your own books", href: "/contact" },
   },
 ];
