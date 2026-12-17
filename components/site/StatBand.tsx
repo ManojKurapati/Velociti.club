@@ -32,8 +32,22 @@ export function StatBand({ stats, className, tone = "white" }: { stats: Stat[]; 
 
 /** Parses a display string like "99.2%" or "−18%" into a count-up stat. */
 export function toStat(value: string, label: string): Stat {
-  const m = value.match(/^([+−-]?)(\d+(?:\.\d+)?)(.*)$/);
-  if (!m) return { display: value, label };
+  // Optional lead-in ("Up to ", "+", "−"), one number, then a unit; ranges like "2–3×" stay static.
+  const m = value.match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
+  if (!m || /^\s*[–-]\s*\d/.test(m[3]) || /\d/.test(m[3])) return { display: value, label };
   const [, sign, num, rest] = m;
   return { prefix: sign || undefined, value: parseFloat(num), decimals: num.includes(".") ? num.split(".")[1].length : 0, suffix: rest || undefined, label };
+}
+
+/** A single value that counts up on first view when it is numeric ("99.2%", "Up to 95%"). */
+export function AnimatedValue({ value }: { value: string }) {
+  const s = toStat(value, "");
+  if (s.display !== undefined) return <>{copy(s.display)}</>;
+  return (
+    <>
+      {s.prefix}
+      <CountUp value={s.value ?? 0} decimals={s.decimals} />
+      {s.suffix}
+    </>
+  );
 }

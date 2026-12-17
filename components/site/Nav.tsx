@@ -17,6 +17,7 @@ export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(false);
   const companyRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const menuId = useId();
   const companyId = useId();
   const companyActive = nav.company.some((i) => isActive(pathname, i.href));
@@ -54,6 +55,37 @@ export function Nav() {
     };
   }, []);
 
+  // Compact after the first scroll; hide on the way down, return on the way up.
+  // Attributes are written straight to the DOM so scrolling never re-renders the nav.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let last = window.scrollY;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      header.toggleAttribute("data-scrolled", y > 24);
+      const open = header.querySelector('[aria-expanded="true"]');
+      if (open || y < 320 || y < last - 6) header.removeAttribute("data-hidden");
+      else if (y > last + 6) header.setAttribute("data-hidden", "");
+      last = y;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Keyboard users tabbing into the nav should always see it.
+    const onFocus = () => header.removeAttribute("data-hidden");
+    header.addEventListener("focusin", onFocus);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      header.removeEventListener("focusin", onFocus);
+    };
+  }, []);
+
   const linkCls = (active: boolean) =>
     cn(
       "inline-flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-medium transition-colors",
@@ -61,8 +93,8 @@ export function Nav() {
     );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper">
-      <div className="container-site flex h-[68px] items-center justify-between gap-6">
+    <header ref={headerRef} className="site-header sticky top-0 z-50 border-b border-line bg-paper">
+      <div className="site-header-bar container-site flex h-[68px] items-center justify-between gap-6">
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -139,6 +171,7 @@ export function Nav() {
       <div
         id={menuId}
         hidden={!menuOpen}
+        data-lenis-prevent
         className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-paper lg:hidden"
       >
         <nav aria-label="Mobile" className="container-site flex min-h-full flex-col pb-10 pt-4">

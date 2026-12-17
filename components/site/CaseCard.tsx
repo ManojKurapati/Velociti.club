@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CaseStudy } from "@/content/customers";
 import { cn } from "@/lib/utils";
 import { Arrow } from "./Button";
+import { AnimatedValue } from "./StatBand";
 
 export function CaseCard({ c, className, showSystems = true }: { c: CaseStudy; className?: string; showSystems?: boolean }) {
   return (
@@ -13,7 +14,9 @@ export function CaseCard({ c, className, showSystems = true }: { c: CaseStudy; c
         <span className="text-cobalt">{c.industry}</span>
         <span>{c.weeks} wks</span>
       </div>
-      <p className="t-stat mt-10 text-cobalt">{c.headline.value}</p>
+      <p className="t-stat mt-10 text-cobalt">
+        <AnimatedValue value={c.headline.value} />
+      </p>
       <p className="mt-2 text-[15px]">{c.headline.label}</p>
       <h3 className="mt-8 text-[20px] font-semibold leading-snug tracking-[-0.015em] text-ink">{c.title}</h3>
       {showSystems && (

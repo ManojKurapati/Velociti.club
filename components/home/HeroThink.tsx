@@ -1,6 +1,15 @@
 import { home } from "@/content/home";
 import { Button } from "@/components/site/Button";
 
+/** One word that slides up from behind a mask; `d` is its start time in seconds. */
+function W({ children, d }: { children: React.ReactNode; d: number }) {
+  return (
+    <span className="hero-word">
+      <span style={{ animationDelay: `${d}s` }}>{children}</span>
+    </span>
+  );
+}
+
 /**
  * Home hero. The final state is what the server renders; a pre-paint script
  * adds `.hero-animate` to <html> so CSS keyframes play the sequence once
@@ -14,14 +23,31 @@ export function HeroThink() {
       <div className="container-site">
         <p className="eyebrow hero-line-eyebrow">{hero.eyebrow}</p>
         <h1 id="hero-title" className="t-hero mx-auto mt-7 max-w-[1100px]">
-          <span className="hero-line block">
-            <span className="hero-dim">{l1}</span>
+          <span className="block">
+            <span className="hero-dim">
+              {l1.split(" ").map((w, i) => (
+                <W key={i} d={0.15 + i * 0.09}>
+                  {w}{" "}
+                </W>
+              ))}
+            </span>
           </span>
-          <span className="hero-line block">
-            <span className="hero-dim">{l2}</span>
+          <span className="block">
+            <span className="hero-dim">
+              {l2.split(" ").map((w, i) => (
+                <W key={i} d={0.95 + i * 0.09}>
+                  {w}{" "}
+                </W>
+              ))}
+            </span>
           </span>
-          <span className="hero-line block text-ink">
-            Think <span className="text-cobalt">Velociti<span className="hero-dot">.</span></span>
+          <span className="block text-ink">
+            <W d={1.75}>Think </W>
+            <W d={1.84}>
+              <span className="text-cobalt">
+                Velociti<span className="hero-dot">.</span>
+              </span>
+            </W>
           </span>
         </h1>
         <div className="hero-after">

@@ -106,3 +106,12 @@ The chat button (bottom right) answers questions from this website only. It's de
 - **Matching** is in `lib/chat/engine.ts`. If visitors use words the site doesn't, add them to `SYNONYMS` there, or add sector words to `INDUSTRY_TERMS` in `lib/chat/build-index.ts`.
 
 **Adding an LLM later:** keep this search as the retrieval step and send the top matches to the model as context. Because the site is static, the API key must sit behind a small server-side function (for example a Cloudflare Worker or Vercel function) that the chat calls. Never put the key in a `NEXT_PUBLIC_` variable.
+
+## Motion
+
+All motion is off for visitors who set "reduce motion" on their device.
+
+- **Scroll reveals** are automatic: blocks, cards and list rows that start below the fold fade and rise in (`components/site/Motion.tsx`). Add `data-no-reveal` to an element to opt it and its children out, or the class `reveal` to force one in.
+- **Timing and distances** are in `app/globals.css` (search for "Scroll reveals", "Page transition", "Header", "Hero").
+- **Smooth scrolling** (Lenis) runs on mouse and trackpad devices only; phones keep native scrolling. Remove the Lenis block in `Motion.tsx` to switch it off.
+- **Page transitions** live in `app/template.tsx`.

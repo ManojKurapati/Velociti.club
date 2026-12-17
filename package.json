@@ -15,6 +15,7 @@
     "clsx": "^2.1.1",
     "geist": "^1.8.2",
     "gray-matter": "^4.0.3",
+    "lenis": "^1.3.31",
     "mixpanel": "^0.23.0",
     "mixpanel-browser": "^2.82.1",
     "next": "16.0.10",

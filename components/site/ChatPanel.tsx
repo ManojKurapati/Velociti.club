@@ -90,7 +90,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         </button>
       </header>
 
-      <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-paper px-4 py-4" aria-live="polite">
+      <div ref={listRef} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto bg-paper px-4 py-4" aria-live="polite">
         {messages.map((m) =>
           m.role === "user" ? (
             <p key={m.id} className="ml-auto max-w-[85%] rounded-[16px] rounded-br-[4px] bg-cobalt px-4 py-2.5 text-[15px] leading-snug text-white">

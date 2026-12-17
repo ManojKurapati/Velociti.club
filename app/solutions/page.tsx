@@ -6,7 +6,7 @@ import { Section, SectionHeader } from "@/components/site/Section";
 import { UseCaseList } from "@/components/site/UseCaseList";
 import { RunLogPanel } from "@/components/site/RunLogPanel";
 import { CTABand } from "@/components/site/CTABand";
-import { copy } from "@/components/site/Copy";
+import { AnimatedValue } from "@/components/site/StatBand";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({ ...solutionsPage.meta, path: "/solutions" });
@@ -32,7 +32,7 @@ export default function SolutionsPage() {
               <p className="t-lead mt-6">{s.lead}</p>
               <UseCaseList items={s.useCases} className="mt-10" />
               <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[32px] font-semibold tracking-[-0.03em] text-cobalt">{copy(s.proof.value)}</span>
+                <span className="text-[32px] font-semibold tracking-[-0.03em] text-cobalt"><AnimatedValue value={s.proof.value} /></span>
                 <span className="text-[16px]">{s.proof.label}</span>
               </p>
             </div>

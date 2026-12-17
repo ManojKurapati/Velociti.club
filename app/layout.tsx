@@ -5,7 +5,7 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RevealObserver } from "@/components/site/RevealObserver";
+import { Motion } from "@/components/site/Motion";
 import { CookieBanner } from "@/components/CookieBanner";
 import { ChatLauncher } from "@/components/site/ChatLauncher";
 import { announcement, site } from "@/content/site";
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <ChatLauncher />
         <CookieBanner />
-        <RevealObserver />
+        <Motion />
       </body>
     </html>
   );

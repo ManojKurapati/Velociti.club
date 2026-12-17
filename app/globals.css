@@ -250,7 +250,6 @@ html[data-consent] [data-consent-banner] {
 }
 
 /* Hero: final state is the default. JS adds .hero-animate to play it once. */
-.hero-line,
 .hero-after {
   opacity: 1;
   transform: none;
@@ -258,17 +257,29 @@ html[data-consent] [data-consent-banner] {
 .hero-dim {
   color: var(--muted-display);
 }
-.hero-animate .hero-line {
-  animation: hero-rise 0.9s var(--ease-out-brand) both;
+/* Word mask: each word rises from behind its own clip. The padding keeps
+   descenders ("g") inside the clip without changing the line box. */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
+  white-space: pre;
 }
-.hero-animate .hero-line:nth-child(1) {
-  animation-delay: 0.15s;
+.hero-word > span {
+  display: inline-block;
 }
-.hero-animate .hero-line:nth-child(2) {
-  animation-delay: 0.95s;
+.hero-animate .hero-word > span {
+  animation: hero-word 0.95s var(--ease-out-brand) both;
 }
-.hero-animate .hero-line:nth-child(3) {
-  animation-delay: 1.75s;
+@keyframes hero-word {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
 }
 .hero-animate .hero-dim {
   animation: hero-dim 0.7s ease 2.6s both;
@@ -319,12 +330,94 @@ html[data-consent] [data-consent-banner] {
   }
 }
 
+/* Scroll reveals. Hidden only while JS is confirmed running (html.js-reveal). */
 .reveal {
-  transition: opacity 0.8s var(--ease-out-brand), transform 0.8s var(--ease-out-brand);
+  transition: opacity 0.9s var(--ease-out-brand), transform 0.9s var(--ease-out-brand);
 }
 .js-reveal .reveal:not(.is-in) {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(22px);
+}
+
+/* Page transition (see app/template.tsx). */
+.page-enter {
+  animation: page-enter 0.5s var(--ease-out-brand) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Line illustrations draw themselves when they scroll into view. */
+.js-reveal .art-draw:not(.is-in) .art-lines {
+  opacity: 0;
+}
+.art-draw.is-in .art-lines > *,
+.art-draw.is-in .art-lines > g > * {
+  animation: art-draw 1.8s var(--ease-out-brand) backwards;
+}
+@keyframes art-draw {
+  from {
+    stroke-dasharray: 3200;
+    stroke-dashoffset: 3200;
+    fill-opacity: 0;
+  }
+  70% {
+    fill-opacity: 0;
+  }
+  to {
+    stroke-dasharray: 3200;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Agent run-logs print line by line. */
+.js-reveal .runlog:not(.is-in) li {
+  opacity: 0;
+  transform: translateX(-6px);
+}
+.runlog li {
+  transition: opacity 0.45s ease, transform 0.45s var(--ease-out-brand);
+}
+
+/* Header: compacts after the first scroll, hides on the way down, returns on the way up. */
+.site-header {
+  transition: transform 0.4s var(--ease-out-brand), box-shadow 0.3s ease;
+}
+.site-header[data-hidden] {
+  transform: translateY(-100%);
+}
+.site-header[data-scrolled] {
+  box-shadow: 0 8px 24px -16px rgba(15, 17, 21, 0.18);
+}
+.site-header .site-header-bar {
+  transition: height 0.3s var(--ease-out-brand);
+}
+@media (min-width: 1024px) {
+  .site-header[data-scrolled] .site-header-bar {
+    height: 58px;
+  }
+}
+
+/* Lenis smooth scrolling. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -336,8 +429,13 @@ html[data-consent] [data-consent-banner] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .js-reveal .reveal:not(.is-in) {
+  .js-reveal .reveal:not(.is-in),
+  .js-reveal .runlog:not(.is-in) li,
+  .js-reveal .art-draw:not(.is-in) .art-lines {
     opacity: 1;
+    transform: none;
+  }
+  .site-header[data-hidden] {
     transform: none;
   }
 }

@@ -52,7 +52,7 @@ export function ArtFrame({
     <svg
       viewBox={`0 0 ${ART.w} ${ART.h}`}
       preserveAspectRatio="xMidYMid slice"
-      className={className}
+      className={className ? `art-draw ${className}` : "art-draw"}
       role="img"
       aria-label={label}
       xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +64,7 @@ export function ArtFrame({
       </defs>
       <rect width={ART.w} height={ART.h} fill={ART.bg} />
       <rect width={ART.w} height={ART.h} fill={`url(#${id}-grid)`} />
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <g className="art-lines" fill="none" strokeLinecap="round" strokeLinejoin="round">
         {children}
       </g>
       {chips?.[0] && <Chip x={48} y={48} text={chips[0]} />}
