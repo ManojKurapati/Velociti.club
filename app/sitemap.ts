@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/solutions", "/engineers", "/industries", "/customers", "/trust", "/about", "/careers", "/insights", "/press", "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"];
+  const staticRoutes = ["", "/products", "/solutions", "/engineers", "/industries", "/customers", "/trust", "/about", "/careers", "/insights", "/press", "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"];
   return [
     ...staticRoutes.map((p) => ({ url: `${site.url}${p}`, lastModified: now, changeFrequency: "monthly" as const, priority: p === "" ? 1 : p.startsWith("/legal") ? 0.2 : 0.8 })),
     ...industries.map((i) => ({ url: `${site.url}/industries/${i.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),

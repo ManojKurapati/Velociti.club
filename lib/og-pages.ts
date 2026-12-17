@@ -13,6 +13,7 @@ export function ogKey(path: string) {
 export function ogPages(): { path: string; title: string; eyebrow?: string }[] {
   return [
     { path: "/", title: "Think Big. Think Different. Think Velociti.", eyebrow: "AI-native enterprise engineering" },
+    { path: "/products", title: "Fabrik and Fibr. Two products, one governed foundation.", eyebrow: "Products" },
     { path: "/solutions", title: "Deploy agents where the work happens.", eyebrow: "Solutions" },
     { path: "/engineers", title: "Deployment is where enterprise AI is won.", eyebrow: "Forward Deployed Engineers" },
     { path: "/industries", title: "Industry agnostic. Operationally specific.", eyebrow: "Industries" },

@@ -10,6 +10,10 @@
 - [Customer Support](https://thinkvelociti.com/solutions#support): voice, chat, email and WhatsApp agents that resolve L1 and L2 issues in any language.
 - [Enterprise Knowledge](https://thinkvelociti.com/solutions#knowledge): a permission-aware RAG layer with citations on every answer.
 
+## Products
+- [Fabrik](https://thinkvelociti.com/products#fabrik): the operations fabric of a company, with its culture woven in. Connects systems, workflows and people; encodes values and ways of working into every hand-off and approval.
+- [Fibr](https://thinkvelociti.com/products#fibr): the financial brain of a company. Always-current books, cash and runway, forecasts and scenarios, explained variances and plain-language answers about the numbers.
+
 ## Delivery
 - [Forward Deployed Engineers](https://thinkvelociti.com/engineers): a pod of a Forward Deployed Engineer and an AI Strategist. Engagements move from Velociti-led to client-owned; typically 8–14 weeks from kickoff to production.
 - Deployment options: managed cloud, single-tenant, the client's VPC (AWS, Azure, GCP), or on-prem / airgapped with zero internet egress.

@@ -68,6 +68,11 @@ export const home = {
       { title: "Enterprise Knowledge", proof: "Permission-aware RAG copilots", href: "/solutions#knowledge" },
     ],
   },
+  products: {
+    eyebrow: "Products",
+    title: "Software that runs the company with you.",
+    link: { label: "Explore products", href: "/products" },
+  },
   twoUp: [
     {
       eyebrow: "We build it",

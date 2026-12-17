@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { home } from "@/content/home";
+import { products } from "@/content/products";
+import { Wordmark } from "@/components/site/Logo";
 import { caseStudies } from "@/content/customers";
 import { getAllPosts } from "@/lib/insights";
 import { pageMetadata } from "@/lib/seo";
@@ -69,6 +71,29 @@ export default function Home() {
                 <h3 className="mt-auto pt-10 text-[22px] font-semibold leading-tight tracking-[-0.02em]">{c.title}</h3>
                 <p className="mt-2 text-[15px]">{c.proof}</p>
                 <Arrow className="mt-6 text-cobalt transition-transform group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0" labelledBy="products-title">
+        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader eyebrow={home.products.eyebrow} title={home.products.title} id="products-title" />
+          <TextLink href={home.products.link.href} className="shrink-0">
+            {home.products.link.label}
+          </TextLink>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {products.map((p) => (
+            <li key={p.id}>
+              <Link href={`/products#${p.id}`} className="card group flex h-full flex-col p-8 transition-colors hover:border-ink/40 lg:p-10">
+                <span className="t-mono text-cobalt">{p.category}</span>
+                <span className="mt-8 text-[56px] leading-none text-ink lg:text-[72px]">
+                  <Wordmark text={p.name} />
+                </span>
+                <span className="mt-5 max-w-[420px] text-[18px] leading-snug">{p.summary}</span>
+                <Arrow className="mt-8 text-cobalt transition-transform group-hover:translate-x-1" />
               </Link>
             </li>
           ))}

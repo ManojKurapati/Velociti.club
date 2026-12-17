@@ -1,4 +1,5 @@
 import { solutions } from "@/content/solutions";
+import { products } from "@/content/products";
 import { industries } from "@/content/industries";
 import { caseStudies } from "@/content/customers";
 import { engineersPage } from "@/content/engineers";
@@ -31,6 +32,27 @@ export function buildChatIndex(): ChatEntry[] {
   const entries: ChatEntry[] = [];
 
   for (const f of chatFaq) entries.push({ ...f, text: f.answer, weight: 1.15 });
+
+  entries.push({
+    id: "products",
+    title: "Products",
+    url: "/products",
+    keywords: ["products", "product", "platform", "software", "tools"],
+    answer: `We have two products. ${products.map((p) => `${p.name} — ${p.tagline}`).join(" ")}`,
+    text: products.map((p) => p.lead).join(" "),
+    weight: 1.1,
+  });
+  for (const p of products) {
+    entries.push({
+      id: `product-${p.id}`,
+      title: `${p.name} · ${p.category}`,
+      url: `/products#${p.id}`,
+      keywords: [p.id, ...p.category.toLowerCase().split(/\s+/), ...(p.id === "fibr" ? ["cfo", "cash", "runway", "forecast", "forecasting", "books", "bookkeeping", "midas"] : ["culture", "values", "workflows", "onboarding"])],
+      answer: `${p.name}: ${p.tagline} ${p.lead} It covers: ${list(p.capabilities.map((c) => c.title))}.`,
+      text: p.capabilities.map((c) => `${c.title} ${c.body}`).join(" "),
+      weight: 1.1,
+    });
+  }
 
   entries.push({
     id: "solutions",

@@ -33,6 +33,7 @@ export type NavItem = { label: string; href: string; description?: string };
 
 export const nav: { primary: NavItem[]; company: NavItem[]; cta: NavItem } = {
   primary: [
+    { label: "Products", href: "/products" },
     { label: "Solutions", href: "/solutions" },
     { label: "Engineers", href: "/engineers" },
     { label: "Industries", href: "/industries" },
@@ -53,6 +54,8 @@ export const footer = {
     {
       title: "Platform",
       links: [
+        { label: "Fabrik", href: "/products#fabrik" },
+        { label: "Fibr", href: "/products#fibr" },
         { label: "Finance", href: "/solutions#finance" },
         { label: "Sales", href: "/solutions#sales" },
         { label: "Marketing", href: "/solutions#marketing" },
