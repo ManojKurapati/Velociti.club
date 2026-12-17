@@ -12,7 +12,7 @@
 
 ## Products
 - [Fabrik](https://thinkvelociti.com/products#fabrik): the operations fabric of a company, with its culture woven in. Connects systems, workflows and people; encodes values and ways of working into every hand-off and approval.
-- [Fibr](https://thinkvelociti.com/products#fibr): the financial brain of a company. Always-current books, cash and runway, forecasts and scenarios, explained variances and plain-language answers about the numbers.
+- [FiBr](https://thinkvelociti.com/products#fibr): your financial brain. Cleans and reconciles financial data, captures every transaction live and forecasts cash and P&L. Five AI Teammates (Reconciler, Recorder, Forecaster, Analyst, Auditor); read-only, with a person approving every posting. Works with NetSuite, Business Central, QuickBooks Online, Xero, Zoho Books, Tally, Excel, bank feeds, Stripe and Shopify.
 
 ## Delivery
 - [Forward Deployed Engineers](https://thinkvelociti.com/engineers): a pod of a Forward Deployed Engineer and an AI Strategist. Engagements move from Velociti-led to client-owned; typically 8–14 weeks from kickoff to production.

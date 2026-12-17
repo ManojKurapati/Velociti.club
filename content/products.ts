@@ -1,5 +1,5 @@
 /**
- * /products copy: Fabrik and Fibr.
+ * /products copy: Fabrik and FiBr. FiBr content is adapted from midascfo.com.
  * Add a product by adding an object to `products`; the page, anchor pills,
  * Home teaser and chat answers pick it up.
  */
@@ -20,31 +20,37 @@ export type Product = {
   connects: string[];
   panel: { title: string; agent: string; lines: RunLogLine[] };
   cta: { label: string; href: string };
+  /** Optional: the problems the product removes, as before → after. */
+  pillars?: { eyebrow: string; title: string; items: { name: string; problem: string; fix: string }[] };
+  /** Optional: the named agents inside the product. */
+  team?: { eyebrow: string; title: string; lead: string; members: { name: string; role: string; does: string[] }[] };
+  /** Optional: trust commitments specific to the product. */
+  trust?: { title: string; items: { title: string; body: string }[] };
 };
 
 export const productsPage = {
   meta: {
     title: "Products",
-    description: "Fabrik is the operations fabric for your company, with your culture built in. Fibr is the financial brain that keeps every number current, explained and ready to act on.",
+    description: "Fabrik is the operations fabric for your company, with your culture built in. FiBr is your financial brain: clean books, a live view of profit and cash, and a forecast you can trust.",
   },
   hero: {
     eyebrow: "Products",
     title: "Two products. One governed foundation.",
-    lead: "Fabrik runs how your company works. Fibr runs how your company thinks about money. Both sit on the systems you already use, and both ship with the approvals, audit logs and evals behind every Velociti deployment.",
+    lead: "Fabrik runs how your company works. FiBr runs how your company thinks about money. Both sit on the systems you already use, and both ship with the approvals, audit logs and evals behind every Velociti deployment.",
   },
   illustrativeLabel: "Illustrative",
   together: {
     eyebrow: "Better together",
     title: "Operations and finance, finally reading from the same page.",
-    body: "Fabrik knows what the business is doing. Fibr knows what it costs and what it earns. Run them together and every decision shows up with its financial impact attached.",
+    body: "Fabrik knows what the business is doing. FiBr knows what it costs and what it earns. Run them together and every decision shows up with its financial impact attached.",
     points: [
       { title: "One source of truth", body: "The same governed data layer feeds both products, so operations and finance stop reconciling each other's numbers." },
-      { title: "Decisions with context", body: "An approval in Fabrik carries its budget and cash impact from Fibr before anyone signs off." },
+      { title: "Decisions with context", body: "An approval in Fabrik carries its budget and cash impact from FiBr before anyone signs off." },
       { title: "Deployed by our engineers", body: "Forward deployed engineers connect both to your systems and hand over full ownership." },
     ],
   },
   cta: {
-    title: "See Fabrik and Fibr on your own workflows.",
+    title: "See Fabrik and FiBr on your own workflows.",
     button: { label: "Book a product demo", href: "/contact" },
   },
 };
@@ -87,37 +93,70 @@ export const products: Product[] = [
   },
   {
     id: "fibr",
-    name: "Fibr",
+    name: "FiBr",
     category: "Financial brain",
-    tagline: "The financial brain of your company.",
-    lead: "Fibr reads your ledgers, bank feeds, billing and plans, and keeps a live, explained picture of the company's money. Ask it anything a great CFO would know — cash, margin, runway, variance — and get an answer with the numbers and the reasoning behind it.",
-    summary: "Your company's financial brain: every number current and explained.",
-    capabilities: [
-      { title: "Always-current books", body: "Transactions categorised and reconciled continuously, so the picture is today's, not last month's." },
-      { title: "Cash and runway", body: "Live cash position, collections and commitments, with a forward view of runway that updates as the business does." },
-      { title: "Forecasts and scenarios", body: "Rolling forecasts and what-if scenarios built from your actuals, with the assumptions laid out and editable." },
-      { title: "Variance, explained", body: "When a number moves, Fibr says why: which customers, costs or timing drove it, traced back to source." },
-      { title: "Ask your finances", body: "Plain-language questions answered with figures, charts and citations to the underlying entries." },
-      { title: "Board and investor reporting", body: "Management packs, KPI dashboards and investor updates drafted from the same numbers, ready for review." },
-    ],
-    examples: [
-      "\u201cHow many months of runway do we have if hiring slips a quarter?\u201d",
-      "\u201cWhy is gross margin down versus last month?\u201d",
-      "\u201cWhich invoices should we chase this week?\u201d",
-    ],
-    connects: ["Accounting & ERP", "Bank feeds", "Billing & payments", "Payroll", "CRM", "Spreadsheets"],
-    panel: {
-      title: "ask-fibr.run",
-      agent: "fibr · financial brain",
-      lines: [
-        { t: "08:30:01", level: "info", text: "Question: \u201cWhy is gross margin down versus last month?\u201d" },
-        { t: "08:30:02", level: "act", text: "Compared actuals across ledger, billing and payroll" },
-        { t: "08:30:03", level: "info", text: "Three drivers found: hosting costs, one-off discount, revenue timing" },
-        { t: "08:30:04", level: "ok", text: "Answer drafted with figures and links to source entries" },
-        { t: "08:30:04", level: "wait", text: "Reclassification suggested → approval requested (Finance Lead)" },
-        { t: "08:42:17", level: "ok", text: "Approved · forecast updated · note added to the management pack" },
+    tagline: "Your financial brain.",
+    lead: "FiBr gathers your financial data, keeps it clean and live, and forecasts from it. It reads the systems you already use, learns how your group actually works — entities, currencies, chart of accounts, rules and policies — and gives you books you can trust and a forecast you can act on.",
+    summary: "Your company's financial brain: clean books, a live view of profit and cash, and a forecast you can trust.",
+    pillars: {
+      eyebrow: "The problem",
+      title: "Finance has three blind spots: the mess, the lag and the guess.",
+      items: [
+        { name: "Clean", problem: "Your data is a mess. Ten versions of the truth, rebuilt by hand every month.", fix: "FiBr cleans and reconciles everything that already happened: bank, ledger and intercompany, in one clean ledger." },
+        { name: "Live", problem: "Your data isn't being captured. Things happen every minute; the books catch up once a month.", fix: "FiBr captures every transaction as it happens, so your books are always live." },
+        { name: "Foreseen", problem: "Your forecasts don't hold up. Built on messy, late data, a forecast is just a guess.", fix: "FiBr forecasts cash and P&L on data you can trust." },
       ],
     },
-    cta: { label: "See Fibr in action", href: "/contact" },
+    capabilities: [
+      { title: "Continuous close", body: "Books kept current, so month-end close becomes a review." },
+      { title: "Accounts receivable", body: "Every receipt matched to its invoice." },
+      { title: "Accounts payable", body: "Supplier invoices captured and categorised, including the ones that arrive by email or WhatsApp." },
+      { title: "Bank reconciliation", body: "Every bank line matched to the ledger, with anything unmatched flagged and explained." },
+      { title: "Revenue recognition", body: "Schedules prepared for complex revenue." },
+      { title: "Multi-entity accounting", body: "Multi-currency and intercompany, tied out across the group." },
+      { title: "Live reporting", body: "Management P&L and cash, always current." },
+      { title: "Flexible reporting", body: "Reports shaped for every audience, from the board to the branch." },
+      { title: "Ask anything", body: "Plain-English questions answered from your books, with every figure traced to source." },
+    ],
+    team: {
+      eyebrow: "Teammates",
+      title: "Five AI agents doing the financial engineering.",
+      lead: "Each Teammate owns one part of the work and hands it to the next. They share memory and context, stay inside guardrails, and all of them answer to you.",
+      members: [
+        { name: "Reconciler", role: "Turns everything that already happened into one clean ledger.", does: ["Matches bank, ledger and card lines", "Ties out intercompany across entities", "Flags what doesn't match, and says why"] },
+        { name: "Recorder", role: "Captures every transaction the moment it happens.", does: ["Reads invoices from email and WhatsApp", "Picks up payments from Stripe, Shopify and the bank", "Prepares each entry for your approval"] },
+        { name: "Forecaster", role: "Models cash and P&L on numbers you can trust.", does: ["Keeps a rolling cash and P&L forecast", "Sets actuals against forecast as they land", "Explains what changed, and why"] },
+        { name: "Analyst", role: "Answers in plain English, traced to source.", does: ["Answers questions about any number", "Opens the transactions behind every answer", "Explains a variance in a sentence"] },
+        { name: "Auditor", role: "Keeps the record straight, so you never have to reconstruct it.", does: ["Logs every action every Teammate takes", "Routes every posting to a person for sign-off", "Keeps the full audit trail ready"] },
+      ],
+    },
+    trust: {
+      title: "Built to be trusted with your books.",
+      items: [
+        { title: "Read-only", body: "Connections to your banks, accounting system, ERP and POS are read-only. FiBr cannot make payments or move money." },
+        { title: "A person approves", body: "FiBr prepares the work. A person signs off every posting." },
+        { title: "Traced to source", body: "Every figure links back to the invoice, bank line or entry behind it." },
+        { title: "Encrypted and logged", body: "Data is encrypted in transit and at rest, and every action is logged with who or what made it, and when." },
+      ],
+    },
+    examples: [
+      "\u201cWhy did margin drop last month?\u201d",
+      "\u201cWhat does cash look like over the next 13 weeks?\u201d",
+      "\u201cWhich receipts are still unmatched, and why?\u201d",
+    ],
+    connects: ["NetSuite", "Business Central", "QuickBooks Online", "Xero", "Zoho Books", "Tally", "Excel", "Finance inbox", "WhatsApp", "Bank feeds", "Stripe", "Shopify"],
+    panel: {
+      title: "ask-fibr.run",
+      agent: "fibr · read-only · human approves every posting",
+      lines: [
+        { t: "08:30:01", level: "info", text: "Question: \u201cWhy did margin drop last month?\u201d" },
+        { t: "08:30:02", level: "act", text: "Analyst is reading the books across 3 entities" },
+        { t: "08:30:04", level: "ok", text: "Freight costs rose. Two entities changed carriers." },
+        { t: "08:30:04", level: "info", text: "Answer traced to source · supplier invoices and bank lines linked" },
+        { t: "08:30:05", level: "act", text: "Forecaster updated the cash and P&L forecast" },
+        { t: "08:30:06", level: "wait", text: "1 accrual prepared → waiting for sign-off (Controller)" },
+      ],
+    },
+    cta: { label: "See FiBr on your own books", href: "/contact" },
   },
 ];

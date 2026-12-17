@@ -55,7 +55,7 @@ export const footer = {
       title: "Platform",
       links: [
         { label: "Fabrik", href: "/products#fabrik" },
-        { label: "Fibr", href: "/products#fibr" },
+        { label: "FiBr", href: "/products#fibr" },
         { label: "Finance", href: "/solutions#finance" },
         { label: "Sales", href: "/solutions#sales" },
         { label: "Marketing", href: "/solutions#marketing" },

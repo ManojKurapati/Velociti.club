@@ -50,6 +50,22 @@ export default function ProductsPage() {
             </div>
           </div>
 
+          {p.pillars && (
+            <div className="mt-16">
+              <p className="eyebrow">{p.pillars.eyebrow}</p>
+              <h3 className="mt-4 max-w-[760px] text-[clamp(24px,2.6vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em]">{p.pillars.title}</h3>
+              <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                {p.pillars.items.map((it) => (
+                  <li key={it.name} className="card flex flex-col p-7">
+                    <span className="text-[34px] font-semibold leading-none tracking-[-0.03em] text-cobalt">{it.name}</span>
+                    <p className="mt-6 text-[15px] leading-relaxed">{it.problem}</p>
+                    <p className="mt-4 border-t border-line pt-4 text-[16px] leading-relaxed text-ink">{it.fix}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <ul className="mt-16 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {p.capabilities.map((c, n) => (
               <li key={c.title} className={cn("p-7 lg:p-8", i % 2 === 0 ? "bg-paper" : "bg-surface")}>
@@ -70,6 +86,44 @@ export default function ProductsPage() {
               ))}
             </ul>
           </div>
+
+          {p.team && (
+            <div className="mt-20">
+              <p className="eyebrow">{p.team.eyebrow}</p>
+              <h3 className="mt-4 max-w-[760px] text-[clamp(24px,2.6vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em]">{p.team.title}</h3>
+              <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed">{p.team.lead}</p>
+              <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {p.team.members.map((m, n) => (
+                  <li key={m.name} className="card flex flex-col p-6">
+                    <span className="t-mono text-cobalt">{["I", "II", "III", "IV", "V", "VI"][n]}</span>
+                    <h4 className="mt-5 text-[20px] font-semibold tracking-[-0.02em]">{m.name}</h4>
+                    <p className="mt-2 text-[14px] leading-snug text-ink">{m.role}</p>
+                    <ul className="mt-4 space-y-2 border-t border-line pt-4">
+                      {m.does.map((d) => (
+                        <li key={d} className="text-[14px] leading-snug">
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {p.trust && (
+            <div className="night mt-16 rounded-[20px] bg-night p-8 text-night-body lg:p-12">
+              <h3 className="text-[clamp(24px,2.6vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em] text-white">{p.trust.title}</h3>
+              <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {p.trust.items.map((t) => (
+                  <li key={t.title}>
+                    <h4 className="text-[17px] font-semibold text-white">{t.title}</h4>
+                    <p className="mt-2 text-[15px] leading-relaxed">{t.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Section>
       ))}
 

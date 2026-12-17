@@ -47,9 +47,9 @@ export function buildChatIndex(): ChatEntry[] {
       id: `product-${p.id}`,
       title: `${p.name} · ${p.category}`,
       url: `/products#${p.id}`,
-      keywords: [p.id, ...p.category.toLowerCase().split(/\s+/), ...(p.id === "fibr" ? ["cfo", "cash", "runway", "forecast", "forecasting", "books", "bookkeeping", "midas"] : ["culture", "values", "workflows", "onboarding"])],
+      keywords: [p.id, ...p.category.toLowerCase().split(/\s+/), ...(p.id === "fibr" ? ["cfo", "cash", "forecast", "forecasting", "books", "bookkeeping", "midas", "reconciliation", "close", "ledger", "accounting", "netsuite", "xero", "quickbooks", "tally", "zoho", "teammates"] : ["culture", "values", "workflows", "onboarding"])],
       answer: `${p.name}: ${p.tagline} ${p.lead} It covers: ${list(p.capabilities.map((c) => c.title))}.`,
-      text: p.capabilities.map((c) => `${c.title} ${c.body}`).join(" "),
+      text: [...p.capabilities.map((c) => `${c.title} ${c.body}`), ...(p.team?.members.map((m) => `${m.name} ${m.role} ${m.does.join(" ")}`) ?? []), ...(p.trust?.items.map((t) => `${t.title} ${t.body}`) ?? []), p.connects.join(" ")].join(" "),
       weight: 1.1,
     });
   }
