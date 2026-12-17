@@ -1,5 +1,5 @@
 /**
- * /products copy: Fabrik and FiBr. FiBr content is adapted from midascfo.com.
+ * /products copy: Fabrik and FiBr.
  * Add a product by adding an object to `products`; the page, anchor pills,
  * Home teaser and chat answers pick it up.
  */
