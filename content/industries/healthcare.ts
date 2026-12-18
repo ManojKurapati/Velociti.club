@@ -16,9 +16,9 @@ export const healthcare: Industry = {
   imageAlt: "Surgeons working under an operating light",
   artChips: ["CLAIM 4821 · PRE-VERIFIED", "NOTE DRAFTED · AWAITING SIGN-OFF"],
   stats: [
-    { value: "99.2%", label: "Claim pre-verification accuracy" },
-    { value: "35%", label: "Faster claim processing" },
-    { value: "14 wks", label: "Kickoff to production" },
+    { value: "Pre-verified", label: "Claims checked before submission" },
+    { value: "Approved", label: "A clinician signs off every exception" },
+    { value: "Private", label: "Deployed on private cloud" },
   ],
   useCases: [
     { title: "Claim pre-verification", body: "Agents check every claim against payer rules and the clinical record before it is submitted, and route exceptions to a person." },

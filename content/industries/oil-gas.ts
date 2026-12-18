@@ -16,9 +16,9 @@ export const oilGas: Industry = {
   imageAlt: "An offshore oil rig at night",
   artChips: ["VALVE V-117 · PRESSURE DRIFT", "WORK ORDER DRAFTED · SAP PM"],
   stats: [
-    { value: "−18%", label: "Unplanned downtime" },
-    { value: "−15%", label: "Maintenance OPEX" },
-    { value: "94%", label: "Alert accuracy" },
+    { value: "Early", label: "Failing valves flagged ahead of time" },
+    { value: "Drafted", label: "Work orders raised in SAP PM" },
+    { value: "Approved", label: "A planner signs off every work order" },
   ],
   useCases: [
     { title: "Valve & well telemetry", body: "Sensor streams unified and scored for early signs of failure, with alerts your engineers trust." },

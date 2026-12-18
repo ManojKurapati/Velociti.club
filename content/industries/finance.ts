@@ -14,11 +14,11 @@ export const finance: Industry = {
     lead: "Agents that assemble underwriting files, screen customers and reconcile ledgers inside your core systems — with an underwriter or analyst approving each decision and a full audit trail behind it.",
   },
   imageAlt: "A stepped glass office tower",
-  artChips: ["FILE 2290 · READY FOR REVIEW", "AUDIT LOG · 100% COVERAGE"],
+  artChips: ["FILE 2290 · READY FOR REVIEW", "AUDIT LOG · EVERY DECISION"],
   stats: [
-    { value: "+42%", label: "Underwriting throughput" },
-    { value: "−31%", label: "Review time" },
-    { value: "100%", label: "Audit log coverage" },
+    { value: "Review-ready", label: "Underwriting files assembled for you" },
+    { value: "Approved", label: "An underwriter signs off every decision" },
+    { value: "Audited", label: "Every decision logged" },
   ],
   useCases: [
     { title: "Auto-loan underwriting", body: "Agents pull applicant data, call bureau APIs and draft a recommendation for an underwriter to approve." },

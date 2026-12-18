@@ -13,7 +13,6 @@ import { OperatingLayerDiagram } from "@/components/home/OperatingLayerDiagram";
 import { IndustryTiles } from "@/components/home/IndustryTiles";
 import { LegacyAnchorRedirect } from "@/components/home/LegacyAnchorRedirect";
 import { Section, SectionHeader } from "@/components/site/Section";
-import { StatBand } from "@/components/site/StatBand";
 import { SafeguardGrid } from "@/components/site/SafeguardGrid";
 import { PostCard } from "@/components/site/PostCard";
 import { CTABand } from "@/components/site/CTABand";
@@ -30,13 +29,6 @@ export default function Home() {
       <HeroThink />
       <ScrollVideo title={home.video.title} playLabel={home.video.playLabel} />
       <TrustedBy />
-
-      <Section labelledBy="stats-title" className="pb-0 lg:pb-0">
-        <h2 id="stats-title" className="sr-only">
-          Results in production
-        </h2>
-        <StatBand stats={home.stats} />
-      </Section>
 
       <Section labelledBy="cases-title">
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

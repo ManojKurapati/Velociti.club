@@ -32,12 +32,6 @@ export const home = {
       { name: "Bezvada Biomed", approved: true },
     ],
   },
-  stats: [
-    { value: 99.2, decimals: 1, suffix: "%", label: "Claim pre-verification accuracy" },
-    { value: 42, suffix: "%", label: "Underwriting throughput gain" },
-    { value: 18, suffix: "%", label: "Less unplanned downtime" },
-    { display: "8–14", suffix: " wks", label: "Kickoff to production" },
-  ],
   cases: {
     eyebrow: "In production",
     title: "Solving the problems that move the business.",

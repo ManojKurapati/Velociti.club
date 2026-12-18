@@ -29,11 +29,11 @@ Healthcare, Finance, Oil & Gas, Mining, Automotive, Pharma, Government, Hospital
 - Direct-to-consumer ecommerce brand: every payout matched to its orders — https://thinkvelociti.com/customers/ecommerce-brand
 - Retail group: one set of books across every store and brand — https://thinkvelociti.com/customers/retail-group
 
-## Results (published case studies)
-- Healthcare: 99.2% claim pre-verification accuracy, 35% faster processing — https://thinkvelociti.com/customers/clinical-claim-pre-verification
-- Finance: +42% auto-loan underwriting throughput, −31% review time, 100% audit log coverage — https://thinkvelociti.com/customers/auto-loan-underwriting
-- Oil & Gas: −18% unplanned downtime, −15% maintenance OPEX, 94% alert accuracy — https://thinkvelociti.com/customers/predictive-valve-telemetry
-- Automotive: −24% QA cycle time, −12% defects — https://thinkvelociti.com/customers/assembly-line-anomaly-detection
+## Agent case studies
+- Healthcare: claims pre-verified before submission, a clinician approves every exception — https://thinkvelociti.com/customers/clinical-claim-pre-verification
+- Finance: auto-loan underwriting files assembled for review, every decision audited — https://thinkvelociti.com/customers/auto-loan-underwriting
+- Oil & Gas: failing valves flagged early, work orders drafted in SAP PM — https://thinkvelociti.com/customers/predictive-valve-telemetry
+- Automotive: assembly-line defects flagged in real time — https://thinkvelociti.com/customers/assembly-line-anomaly-detection
 
 ## Trust
 Human-in-the-loop approvals, immutable audit logs, PII redaction, prompt-injection defence, AES-256 at rest and TLS 1.3 in transit. Client data never trains public models. Compliance status: https://thinkvelociti.com/trust

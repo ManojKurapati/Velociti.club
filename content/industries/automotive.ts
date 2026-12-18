@@ -16,9 +16,9 @@ export const automotive: Industry = {
   imageAlt: "Robotic arms assembling a car chassis on a factory line",
   artChips: ["STATION 14 · SCAN PASS", "WELD SEAM · 0.3MM OFFSET"],
   stats: [
-    { value: "−24%", label: "QA cycle time" },
-    { value: "−12%", label: "Defects" },
-    { value: "Real-time", label: "Detection latency" },
+    { value: "Real-time", label: "Defects flagged at the station" },
+    { value: "Every unit", label: "Inspected on the line" },
+    { value: "Exceptions", label: "All that inspectors handle" },
   ],
   useCases: [
     { title: "Assembly-line computer vision", body: "Vision models at each station flag defects in real time and write results back to the line." },
