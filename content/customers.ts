@@ -22,13 +22,17 @@ export type CaseStudy = {
   outcomes?: string[];
   /** Short-form content for the visual story layout (Fabrik + FiBr stories). */
   story?: {
-    art: "manufacturing" | "logistics" | "trading" | "dealership" | "ecommerce" | "retail";
+    /** Illustration for the hero; without one, the industry's photo or drawing is used. */
+    art?: "manufacturing" | "logistics" | "trading" | "dealership" | "ecommerce" | "retail";
     chips: [string, string];
     before: string[];
     now: string[];
-    fabrik: string[];
-    fibr: string[];
-    steps: { title: string; line: string }[];
+    /** Product stories: what each product does for this client. */
+    fabrik?: string[];
+    fibr?: string[];
+    /** Agent stories: what was built, as short titled points. */
+    built?: { title: string; line: string }[];
+    steps: { title: string; line: string; when?: string }[];
     result: string;
   };
   client: string;
@@ -65,11 +69,10 @@ export const customersPage = {
   ],
 };
 
-export const caseStudies: CaseStudy[] = [
-  ...productStories,
+const agentCases: CaseStudy[] = [
   {
     slug: "clinical-claim-pre-verification",
-    title: "How a regional healthcare network reached 99.2% accuracy on claim pre-verification",
+    title: "99.2% accuracy on claim pre-verification.",
     industry: "Healthcare",
     industrySlug: "healthcare",
     weeks: 14,
@@ -105,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "auto-loan-underwriting",
-    title: "42% more auto-loans underwritten with full audit coverage",
+    title: "42% more auto-loans underwritten, fully audited.",
     industry: "Finance",
     industrySlug: "finance",
     weeks: 8,
@@ -133,7 +136,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "predictive-valve-telemetry",
-    title: "18% less downtime from predictive well & valve telemetry",
+    title: "18% less downtime from predictive telemetry.",
     industry: "Oil & Gas",
     industrySlug: "oil-gas",
     weeks: 12,
@@ -161,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "assembly-line-anomaly-detection",
-    title: "24% faster QA with real-time defect vision",
+    title: "24% faster QA with real-time defect vision.",
     industry: "Automotive",
     industrySlug: "automotive",
     weeks: 10,
@@ -187,6 +190,70 @@ export const caseStudies: CaseStudy[] = [
       { phase: "Move you to AI-native", weeks: "Weeks 8–10", detail: "[client-approved copy]" },
     ],
   },
+];
+
+// Short-form content for the visual layout of the agent case studies.
+// Step timing comes from each case's own timeline above.
+const PHASE_LINES = [
+  "Map systems, data and workflows. Ship one use case.",
+  "Pipelines that clean, unify and govern the data.",
+  "Agents in production. Code, runbooks and evals handed over.",
+];
+
+const agentStories: Record<string, Omit<NonNullable<CaseStudy["story"]>, "steps">> = {
+  "clinical-claim-pre-verification": {
+    chips: ["CLAIM 4821 · PRE-VERIFIED", "EXCEPTION · AWAITING CLINICIAN"],
+    before: ["Every claim checked by hand", "Errors found after submission", "Clinical staff tied up in verification"],
+    now: ["99.2% pre-verification accuracy", "35% faster claim processing", "A clinician approves every exception", "HIPAA-compliant, on private cloud"],
+    built: [
+      { title: "Claim reasoning agents", line: "Read the encounter, payer rules and documents, then pre-verify each claim." },
+      { title: "Clinician approval queue", line: "Every exception arrives with reasoning and source citations." },
+      { title: "Private, audited deployment", line: "Immutable audit logs across Epic, SharePoint and S3." },
+    ],
+    result: "Claims verified before they are sent",
+  },
+  "auto-loan-underwriting": {
+    chips: ["FILE 2290 · READY FOR REVIEW", "AUDIT LOG · 100% COVERAGE"],
+    before: ["Underwriting files assembled by hand", "Bureau checks run one at a time", "Audit trail pieced together afterwards"],
+    now: ["+42% underwriting throughput", "−31% review time", "100% audit log coverage", "An underwriter approves every decision"],
+    built: [
+      { title: "File assembly agents", line: "Pull applicant data and bureau results into one complete file." },
+      { title: "Policy checks", line: "A drafted recommendation, routed to an underwriter to approve." },
+      { title: "Audit trail by default", line: "Every decision logged immutably, on every file." },
+    ],
+    result: "A complete file, ready to approve",
+  },
+  "predictive-valve-telemetry": {
+    chips: ["VALVE V-117 · PRESSURE DRIFT", "WORK ORDER DRAFTED · SAP PM"],
+    before: ["Failures found after they happened", "Telemetry spread across systems", "Maintenance planned reactively"],
+    now: ["−18% unplanned downtime", "−15% maintenance OPEX", "94% alert accuracy", "A planner approves every work order"],
+    built: [
+      { title: "Unified telemetry", line: "Live and historical sensor data brought into one time-series store." },
+      { title: "Anomaly agents", line: "Valve and well health scored for early signs of failure." },
+      { title: "Drafted work orders", line: "Raised in SAP PM for a maintenance planner to approve." },
+    ],
+    result: "Failures flagged before they happen",
+  },
+  "assembly-line-anomaly-detection": {
+    chips: ["STATION 14 · SCAN PASS", "DEFECT FLAGGED · REAL TIME"],
+    before: ["Defects caught late in QA", "Manual inspection at line speed", "Inspection results not fed back to the line"],
+    now: ["−24% QA cycle time", "−12% defects", "Defects flagged in real time", "Inspectors handle exceptions only"],
+    built: [
+      { title: "Vision at the line", line: "Models inspect every unit and stream results as they happen." },
+      { title: "Feedback to the PLC", line: "Defect flags returned to the line in real time, every inspection stored." },
+      { title: "QA review queue", line: "Borderline cases go to an inspector, not a guess." },
+    ],
+    result: "Defects caught at the station",
+  },
+};
+
+export const caseStudies: CaseStudy[] = [
+  ...productStories,
+  ...agentCases.map((c) =>
+    agentStories[c.slug]
+      ? { ...c, story: { ...agentStories[c.slug], steps: c.timeline.map((t, i) => ({ title: t.phase, when: t.weeks, line: PHASE_LINES[i] ?? "" })) } }
+      : c,
+  ),
 ];
 
 export function getCase(slug: string) {

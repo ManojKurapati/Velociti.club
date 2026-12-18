@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/customers";
 import { StoryArt } from "@/components/art/StoryArt";
+import { IndustryImage } from "@/components/art/IndustryImage";
+import { getIndustry } from "@/content/industries";
+import { copy, hasCopy } from "./Copy";
 import { FabricWeave } from "@/components/products/FabricWeave";
 import { PillarVisual } from "@/components/products/PillarVisual";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -26,6 +29,8 @@ const Cross = ({ className }: { className?: string }) => (
 export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }) {
   const s = c.story!;
   const path = `/customers/${c.slug}`;
+  const ind = getIndustry(c.industrySlug);
+  const isProduct = !!(s.fabrik && s.fibr);
   return (
     <>
       {/* Dark hero with the industry illustration */}
@@ -34,6 +39,7 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
           <Breadcrumbs tone="night" items={[{ name: "Home", path: "/" }, { name: "Customers", path: "/customers" }, { name: c.industry, path }]} />
           <div className="mt-10 flex flex-wrap items-center gap-2">
             <span className="eyebrow mr-2">{c.industry}</span>
+            {!c.products && c.weeks && <span className="t-mono rounded-full border border-night-line px-3 py-1.5 text-night-body">{c.weeks} weeks to production</span>}
             {c.products?.map((p) => (
               <Link key={p} href={`/products#${p.toLowerCase()}`} className="rounded-full border border-night-line px-3 py-1.5 text-[13px] font-semibold leading-none text-white hover:border-white">
                 <Wordmark text={p} className="tracking-[-0.02em]" />
@@ -41,9 +47,16 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
             ))}
           </div>
           <h1 className="mt-6 max-w-[980px] text-[clamp(40px,6vw,88px)] font-semibold leading-[1] tracking-[-0.04em] text-white">{c.title}</h1>
-          <p className="mt-6 max-w-[620px] text-[18px] leading-relaxed">{c.client}.</p>
+          {hasCopy(c.client) && <p className="mt-6 max-w-[620px] text-[18px] leading-relaxed">{copy(c.client)}{c.weeks ? ` · ${c.weeks} weeks from kickoff to production` : "."}</p>}
           <div className="relative mt-12 h-[220px] overflow-hidden rounded-[24px] border border-night-line sm:h-auto sm:aspect-[21/9]">
-            <StoryArt name={s.art} chips={s.chips} className="h-full w-full" />
+            {s.art ? (
+              <StoryArt name={s.art} chips={s.chips} className="h-full w-full" />
+            ) : (
+              <>
+                <IndustryImage slug={c.industrySlug} variant="alt" alt={ind?.imageAlt ?? c.industry} chips={s.chips} priority sizes="(min-width:1248px) 1200px, 100vw" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0B0D12]/25" />
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -93,7 +106,7 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
       <Section tone="white" labelledBy="flow-title">
         <p className="eyebrow">How it fits together</p>
         <h2 id="flow-title" className="t-h2 mt-4 max-w-[760px]">
-          Their systems, untouched. One fabric on top.
+          {isProduct ? "Their systems, untouched. One fabric on top." : "Their systems, untouched. Agents on top."}
         </h2>
         <div className="mt-12 grid items-center gap-4 lg:grid-cols-[1fr_72px_1.1fr_72px_1fr]">
           <ul className="flex flex-wrap gap-2 lg:flex-col" aria-label="Systems connected">
@@ -105,13 +118,24 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
           </ul>
           <span aria-hidden="true" className="flow-line" />
           <div className="night rounded-[20px] bg-night p-7 text-center text-night-body">
-            <p className="t-mono text-cobalt-on-night">Read-only · human approves</p>
-            <p className="mt-5 flex items-center justify-center gap-x-3 whitespace-nowrap text-[clamp(28px,2.9vw,40px)] leading-none text-white">
-              <Wordmark text="Fabrik" />
-              <span className="text-[0.5em] text-night-body">+</span>
-              <Wordmark text="FiBr" />
-            </p>
-            <p className="mt-5 text-[14px]">Operations fabric · Financial brain</p>
+            <p className="t-mono text-cobalt-on-night">{isProduct ? "Read-only · human approves" : "Human approves what matters"}</p>
+            {isProduct ? (
+              <>
+                <p className="mt-5 flex items-center justify-center gap-x-3 whitespace-nowrap text-[clamp(28px,2.9vw,40px)] leading-none text-white">
+                  <Wordmark text="Fabrik" />
+                  <span className="text-[0.5em] text-night-body">+</span>
+                  <Wordmark text="FiBr" />
+                </p>
+                <p className="mt-5 text-[14px]">Operations fabric · Financial brain</p>
+              </>
+            ) : (
+              <>
+                <p className="mt-5 text-[clamp(28px,2.9vw,40px)] leading-none text-white">
+                  <Wordmark text="Velociti agents" />
+                </p>
+                <p className="mt-5 text-[14px]">Guardrails · Approvals · Audit logs</p>
+              </>
+            )}
           </div>
           <span aria-hidden="true" className="flow-line" />
           <div className="rounded-[20px] border-2 border-cobalt p-7 text-center">
@@ -121,7 +145,8 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
         </div>
       </Section>
 
-      {/* The two products, each with its own visual */}
+      {/* What was put in place: the two products, or the agents that were built */}
+      {isProduct ? (
       <Section labelledBy="products-title">
         <h2 id="products-title" className="sr-only">
           How they use Fabrik and FiBr
@@ -129,8 +154,8 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
         <div className="grid gap-4 lg:grid-cols-2">
           {(
             [
-              { name: "Fabrik", role: "Runs the operations", items: s.fabrik, visual: <FabricWeave className="w-full" /> },
-              { name: "FiBr", role: "Runs the numbers", items: s.fibr, visual: <PillarVisual kind="clean" /> },
+              { name: "Fabrik", role: "Runs the operations", items: s.fabrik!, visual: <FabricWeave className="w-full" /> },
+              { name: "FiBr", role: "Runs the numbers", items: s.fibr!, visual: <PillarVisual kind="clean" /> },
             ] as const
           ).map((p) => (
             <article key={p.name} className="card flex flex-col p-3">
@@ -156,23 +181,56 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
           ))}
         </div>
       </Section>
+      ) : (
+        <Section labelledBy="built-title">
+          <p className="eyebrow">What we built</p>
+          <h2 id="built-title" className="t-h2 mt-4">
+            Agents that do the work. People who approve it.
+          </h2>
+          <ol className="mt-12 grid gap-4 md:grid-cols-3">
+            {s.built?.map((b, i) => (
+              <li key={b.title} className="card flex flex-col p-8">
+                <span className="t-stat text-[56px] text-cobalt">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-10 text-[24px] font-semibold leading-tight tracking-[-0.02em]">{b.title}</h3>
+                <p className="mt-3 text-[16px] leading-relaxed">{b.line}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
 
       {/* Go-live stepper */}
       <Section tone="night" labelledBy="steps-title">
         <p className="eyebrow">Going live</p>
         <h2 id="steps-title" className="t-h2 mt-4">
-          From first connection to live.
+          {c.weeks ? `From kickoff to production in ${c.weeks} weeks.` : "From first connection to live."}
         </h2>
-        <ol className="stepper mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+        <ol className={`stepper mt-14 grid gap-10 md:gap-6 ${s.steps.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
           {s.steps.map((st, i) => (
             <li key={st.title} className="relative">
               <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-cobalt-on-night bg-night text-[15px] font-semibold text-white">{i + 1}</span>
-              <h3 className="mt-6 text-[24px] font-semibold tracking-[-0.02em]">{st.title}</h3>
+              {st.when && <p className="t-mono mt-6 text-cobalt-on-night">{st.when}</p>}
+              <h3 className={`${st.when ? "mt-2" : "mt-6"} text-[24px] font-semibold tracking-[-0.02em]`}>{st.title}</h3>
               <p className="mt-2 max-w-[240px] text-[15px] leading-relaxed">{st.line}</p>
             </li>
           ))}
         </ol>
       </Section>
+
+      {c.quote && hasCopy(c.quote.text) && (
+        <Section labelledBy="quote-title">
+          <h2 id="quote-title" className="sr-only">
+            In their words
+          </h2>
+          <figure className="mx-auto max-w-[900px] text-center">
+            <span aria-hidden="true" className="block text-[80px] font-semibold leading-none text-cobalt">“</span>
+            <blockquote className="mt-2 text-[clamp(26px,3.2vw,40px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">{copy(c.quote.text)}</blockquote>
+            <figcaption className="mt-8 text-[15px]">
+              <span className="font-semibold text-ink">{c.quote.name}</span> · {c.quote.role}
+            </figcaption>
+          </figure>
+        </Section>
+      )}
 
       <Section tone="white" labelledBy="related">
         <h2 id="related" className="t-h2 mb-10">
@@ -187,7 +245,7 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
         </ul>
       </Section>
 
-      <CTABand title="See Fabrik and FiBr on your own workflows." button={{ label: "Book a product demo", href: "/contact" }} />
+      {isProduct ? <CTABand title="See Fabrik and FiBr on your own workflows." button={{ label: "Book a product demo", href: "/contact" }} /> : <CTABand />}
     </>
   );
 }
