@@ -30,6 +30,20 @@ export const aboutPage = {
         photo: "[Founder photo — from a real Velociti photo shoot]",
       },
       {
+        name: "Somya Saran",
+        role: "Chief Growth Officer",
+        bio: "Somya leads growth and partnerships at Velociti, building the client and partner relationships that take our work into new markets. A background in banking and finance means those conversations start from how a business actually makes and moves money.",
+        highlights: ["Growth strategy", "Strategic partnerships", "Banking & finance"],
+        photo: "[Photo — from a real Velociti photo shoot]",
+      },
+      {
+        name: "Guru",
+        role: "Lead Forward Deployed Engineer",
+        bio: "Guru leads Velociti's forward deployed engineering, the team that builds inside client systems. Before Velociti, Guru led the development of ERP systems and blockchain-based fintech platforms, and brings that depth in core business systems to every deployment.",
+        highlights: ["Forward deployed engineering", "ERP systems", "Blockchain fintech platforms"],
+        photo: "[Photo — from a real Velociti photo shoot]",
+      },
+      {
         name: "Lavine Hemlani",
         role: "Board Member & Investor",
         bio: "Founder & CEO of Zenith (over $4B in transactions arranged). Began in M&A at Lazard. University of Chicago economist, founder of Xccelerate, co-founder of Founders Circle and VP of the Artificial Intelligence Society of Hong Kong.",
