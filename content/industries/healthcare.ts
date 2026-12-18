@@ -26,6 +26,7 @@ export const healthcare: Industry = {
     { title: "Prior authorisation", body: "Requests assembled from the chart, submitted to the payer and tracked until a decision comes back." },
     { title: "Patient access", body: "Multilingual voice and WhatsApp agents that book, reschedule and answer questions around the clock." },
   ],
+  quote: { text: "[Client quote]", name: "[Name]", role: "[Role, Organisation]", approval: "[Confirm written approval to publish name and quote]" },
   pillars: [
     { title: "HIPAA-ready architecture", body: "PHI stays encrypted, access-controlled and logged end to end." },
     { title: "Clinician in the loop", body: "Agents prepare the work; a clinician approves every decision that matters." },
