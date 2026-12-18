@@ -19,7 +19,15 @@ export function StatBand({ stats, className, tone = "white" }: { stats: Stat[]; 
       {stats.map((s) => (
         <div key={s.label} className={cn("flex flex-col gap-3 p-7 lg:p-9", tone === "white" ? "bg-surface" : "bg-night-2")}>
           <dt className="order-2 text-[15px] leading-snug">{copy(s.label)}</dt>
-          <dd className={cn("t-stat order-1 whitespace-nowrap", stats.length > 3 && "text-[clamp(44px,4.6vw,64px)]", tone === "white" ? "text-ink" : "text-white")}>
+          <dd
+            className={cn(
+              "t-stat order-1",
+              // Word values ("Same day") are set smaller and may wrap; numbers stay on one line.
+              s.display !== undefined && !/\d/.test(s.display) && s.display.length > 5 ? "text-[clamp(32px,3.4vw,46px)] leading-[1.05]" : "whitespace-nowrap",
+              stats.length > 3 && "text-[clamp(44px,4.6vw,64px)]",
+              tone === "white" ? "text-ink" : "text-white",
+            )}
+          >
             {s.prefix}
             {s.display !== undefined ? copy(s.display) : <CountUp value={s.value ?? 0} decimals={s.decimals} />}
             {s.suffix && <span className="text-[0.55em] tracking-[-0.02em]">{s.suffix}</span>}

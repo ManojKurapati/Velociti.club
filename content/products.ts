@@ -48,6 +48,11 @@ export const productsPage = {
       { title: "Deployed by our engineers", body: "Forward deployed engineers connect both to your systems and hand over full ownership." },
     ],
   },
+  stories: {
+    eyebrow: "In production",
+    title: "Running inside groups that have every kind of complexity.",
+    link: { label: "All customer stories", href: "/customers" },
+  },
   cta: {
     title: "See Fabrik and FiBr on your own workflows.",
     button: { label: "Book a product demo", href: "/contact" },

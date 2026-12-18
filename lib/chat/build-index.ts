@@ -100,7 +100,7 @@ export function buildChatIndex(): ChatEntry[] {
     title: "Customer stories",
     url: "/customers",
     keywords: ["customers", "case", "studies", "study", "clients", "results", "examples", "proof", "references"],
-    answer: `Case studies in production: ${caseStudies.map((c) => `${c.industry}: ${c.headline.value} ${c.headline.label.toLowerCase()} (${c.weeks} weeks)`).join(" · ")}.`,
+    answer: `Case studies in production: ${caseStudies.map((c) => `${c.industry}: ${c.headline.value} ${c.headline.label.toLowerCase()} ${c.weeks ? ` (${c.weeks} weeks)` : ""}`).join(" · ")}.`,
     text: caseStudies.map((c) => c.title).join(" "),
   });
   for (const c of caseStudies) {
@@ -108,8 +108,8 @@ export function buildChatIndex(): ChatEntry[] {
       id: `case-${c.slug}`,
       title: c.title,
       url: `/customers/${c.slug}`,
-      keywords: [c.industrySlug, ...c.industry.toLowerCase().split(/[\s&]+/).filter(Boolean), "case", "study"],
-      answer: `${c.title}. ${c.summary} Results: ${c.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(" · ")}. Systems: ${c.systems.join(", ")}. ${c.weeks} weeks to production.`,
+      keywords: [c.industrySlug, ...c.industry.toLowerCase().split(/[\s&]+/).filter(Boolean), "case", "study", ...(c.products?.map((p) => p.toLowerCase()) ?? [])],
+      answer: `${c.title}. ${c.summary} Results: ${c.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(" · ")}. Systems: ${c.systems.join(", ")}. ${c.weeks ? `${c.weeks} weeks to production.` : ""}${c.products ? ` Products: ${c.products.join(" and ")}.` : ""}`,
       text: [c.summary, ...c.built.map(clean), c.systems.join(" ")].join(" "),
     });
   }

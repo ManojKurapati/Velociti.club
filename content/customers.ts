@@ -4,15 +4,22 @@
  * renders as a visible placeholder.
  */
 
+import { productStories } from "./product-stories";
+
 export type CaseStat = { value: string; label: string };
 
 export type CaseStudy = {
   slug: string;
   title: string;
   industry: string;
-  /** Matches an industry slug in /content/industries for filters and links. */
+  /** Used for the filter pills; links to /industries/<slug> when that industry page exists. */
   industrySlug: string;
-  weeks: number;
+  /** Weeks from kickoff to production, when known. */
+  weeks?: number;
+  /** Velociti products used, e.g. ["Fabrik", "FiBr"]. */
+  products?: string[];
+  /** "What they have now" bullets. */
+  outcomes?: string[];
   client: string;
   systems: string[];
   solution: string;
@@ -28,21 +35,27 @@ export type CaseStudy = {
 export const customersPage = {
   meta: {
     title: "Customers",
-    description: "AI in production, not in pilot. Case studies from healthcare, finance, oil & gas and automotive teams running Velociti agents.",
+    description: "AI in production, not in pilot. Case studies from manufacturing, logistics, trading, automotive, ecommerce, retail, healthcare, finance and energy groups running Velociti.",
   },
   eyebrow: "Customers",
   title: "AI in production. Not in pilot.",
-  lead: "Results from agents running every day inside regulated operations — measured against the numbers our clients already report on.",
+  lead: "How large groups run their operations on Fabrik, close their books with FiBr, and put agents to work inside regulated operations.",
   filters: [
     { label: "All", value: "all" },
+    { label: "Manufacturing", value: "manufacturing" },
+    { label: "Shipping & Logistics", value: "logistics" },
+    { label: "Trading & Distribution", value: "trading" },
+    { label: "Automotive", value: "automotive" },
+    { label: "Ecommerce", value: "ecommerce" },
+    { label: "Retail", value: "retail" },
     { label: "Healthcare", value: "healthcare" },
     { label: "Finance", value: "finance" },
     { label: "Oil & Gas", value: "oil-gas" },
-    { label: "Automotive", value: "automotive" },
   ],
 };
 
 export const caseStudies: CaseStudy[] = [
+  ...productStories,
   {
     slug: "clinical-claim-pre-verification",
     title: "How a regional healthcare network reached 99.2% accuracy on claim pre-verification",

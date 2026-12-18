@@ -10,13 +10,17 @@ import { AskDemo } from "@/components/products/AskDemo";
 import { FabricWeave } from "@/components/products/FabricWeave";
 import { PillarVisual } from "@/components/products/PillarVisual";
 import { cn } from "@/lib/utils";
+import { caseStudies } from "@/content/customers";
+import { CaseCard } from "@/components/site/CaseCard";
+import { TextLink } from "@/components/site/Button";
 
 export const metadata = pageMetadata({ ...productsPage.meta, path: "/products" });
 
 const h3 = "max-w-[760px] text-[clamp(24px,2.6vw,34px)] font-semibold leading-[1.15] tracking-[-0.03em]";
 
 export default function ProductsPage() {
-  const { hero, together, cta, illustrativeLabel } = productsPage;
+  const { hero, together, stories, cta, illustrativeLabel } = productsPage;
+  const productCases = caseStudies.filter((c) => c.products).slice(0, 3);
   return (
     <>
       <PageHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead}>
@@ -156,6 +160,22 @@ export default function ProductsPage() {
           )}
         </Section>
       ))}
+
+      <Section tone="white" labelledBy="stories-title">
+        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader eyebrow={stories.eyebrow} title={stories.title} id="stories-title" />
+          <TextLink href={stories.link.href} className="shrink-0">
+            {stories.link.label}
+          </TextLink>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {productCases.map((c) => (
+            <li key={c.slug}>
+              <CaseCard c={c} showSystems={false} />
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section tone="night" labelledBy="together-title">
         <SectionHeader eyebrow={together.eyebrow} title={together.title} lead={together.body} id="together-title" className="mb-12" />

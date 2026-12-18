@@ -125,3 +125,14 @@ These numbers were filled in on request as sensible, typical values. They are no
 | `content/industries/education.ts` | 80% of applicant queries answered instantly · 500+ admin hours per term · 10 wks to production |
 | `content/about.ts` | 25+ production deployments |
 | `content/customers.ts` | Phase week ranges on all four case studies, following the 3-phase engagement model |
+
+---
+
+## 6. Fabrik + FiBr case studies (please verify)
+
+Six stories in `content/product-stories.ts`: polymer manufacturing, shipping & logistics, trading & distribution, automotive, ecommerce, retail.
+
+- Clients are described, not named. Add names only with written approval.
+- Outcomes are qualitative. No percentages or time savings are claimed; add measured figures to each story's `stats` once the client approves them.
+- The Fabrik bullets ("How they use Fabrik") and the polymer and retail stories are drafted from the product description, not from client records. Confirm each matches what was actually deployed.
+- The only size stated is "$25M ARR" for the ecommerce brand. Confirm it can be published.

@@ -21,6 +21,14 @@
 ## Industries
 Healthcare, Finance, Oil & Gas, Mining, Automotive, Pharma, Government, Hospitality, Education: https://thinkvelociti.com/industries
 
+## Fabrik and FiBr in production
+- Polymer manufacturing group: purchase order to cash in one view — https://thinkvelociti.com/customers/polymer-manufacturing-group
+- Shipping and logistics group: carrier and agent costs captured as they land — https://thinkvelociti.com/customers/shipping-logistics-group
+- Trading and distribution enterprise: margin in one currency as trades happen — https://thinkvelociti.com/customers/trading-distribution-enterprise
+- Multi-brand automotive group: every branch visible the same day — https://thinkvelociti.com/customers/automotive-dealer-group
+- Direct-to-consumer ecommerce brand: every payout matched to its orders — https://thinkvelociti.com/customers/ecommerce-brand
+- Retail group: one set of books across every store and brand — https://thinkvelociti.com/customers/retail-group
+
 ## Results (published case studies)
 - Healthcare: 99.2% claim pre-verification accuracy, 35% faster processing — https://thinkvelociti.com/customers/clinical-claim-pre-verification
 - Finance: +42% auto-loan underwriting throughput, −31% review time, 100% audit log coverage — https://thinkvelociti.com/customers/auto-loan-underwriting

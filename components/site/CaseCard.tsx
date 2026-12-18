@@ -12,9 +12,9 @@ export function CaseCard({ c, className, showSystems = true }: { c: CaseStudy; c
     >
       <div className="t-mono flex items-center justify-between gap-3 text-body">
         <span className="text-cobalt">{c.industry}</span>
-        <span>{c.weeks} wks</span>
+        <span>{c.weeks ? `${c.weeks} wks` : c.products?.join(" + ")}</span>
       </div>
-      <p className="t-stat mt-10 text-cobalt">
+      <p className={cn("mt-10 text-cobalt", /\d/.test(c.headline.value) ? "t-stat" : "text-[clamp(34px,3.4vw,46px)] font-semibold leading-[1.05] tracking-[-0.035em]")}>
         <AnimatedValue value={c.headline.value} />
       </p>
       <p className="mt-2 text-[15px]">{c.headline.label}</p>
