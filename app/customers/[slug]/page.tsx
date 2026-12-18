@@ -11,6 +11,7 @@ import { CTABand } from "@/components/site/CTABand";
 import { copy, hasCopy } from "@/components/site/Copy";
 import { IndustryImage } from "@/components/art/IndustryImage";
 import { getIndustry } from "@/content/industries";
+import { StoryPage } from "@/components/site/StoryPage";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,15 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const path = `/customers/${c.slug}`;
   const related = caseStudies.filter((x) => x.slug !== c.slug && !!x.products === !!c.products).slice(0, 3);
   const ind = getIndustry(c.industrySlug);
+
+  if (c.story) {
+    return (
+      <>
+        <JsonLd data={articleJsonLd({ title: c.title, description: c.summary, path })} />
+        <StoryPage c={c} related={related} />
+      </>
+    );
+  }
 
   const meta = [
     { k: "Industry", v: ind ? <Link href={`/industries/${c.industrySlug}`} className="link">{c.industry}</Link> : c.industry },

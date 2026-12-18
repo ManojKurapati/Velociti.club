@@ -1,5 +1,6 @@
 /**
- * Case studies of groups running Fabrik and FiBr together.
+ * Case studies of groups running Fabrik and FiBr together, written short:
+ * the page shows them as visuals, so each point is a few words.
  * They are merged into `caseStudies` in content/customers.ts.
  *
  * Clients are described, not named. Outcomes are stated qualitatively; add
@@ -7,258 +8,185 @@
  */
 import type { CaseStudy } from "./customers";
 
-const goLive = (connect: string, map: string, clean: string, live: string): CaseStudy["timeline"] => [
-  { phase: "Connect", weeks: "Step 1", detail: connect },
-  { phase: "Weave", weeks: "Step 2", detail: map },
-  { phase: "Clean the history", weeks: "Step 3", detail: clean },
-  { phase: "Go live", weeks: "Step 4", detail: live },
+type Short = {
+  slug: string;
+  /** Short headline, shown large. */
+  title: string;
+  industry: string;
+  industrySlug: string;
+  art: NonNullable<CaseStudy["story"]>["art"];
+  chips: [string, string];
+  client: string;
+  summary: string;
+  systems: string[];
+  headline: CaseStudy["headline"];
+  stats: CaseStudy["stats"];
+  before: string[];
+  now: string[];
+  fabrik: string[];
+  fibr: string[];
+  /** Flow diagram: what comes out the other side. */
+  result: string;
+};
+
+// The same four steps took every group live; only the detail differs.
+const STEPS = [
+  { title: "Connect", line: "Read-only access. Nothing replaced, nothing re-keyed." },
+  { title: "Weave", line: "Workflows mapped into Fabrik, books into one ledger." },
+  { title: "Clean", line: "History reconciled, every exception flagged." },
+  { title: "Go live", line: "Work and transactions captured as they happen." },
 ];
+
+const build = (s: Short): CaseStudy => ({
+  slug: s.slug,
+  title: s.title,
+  industry: s.industry,
+  industrySlug: s.industrySlug,
+  client: s.client,
+  products: ["Fabrik", "FiBr"],
+  systems: s.systems,
+  solution: "Fabrik + FiBr",
+  headline: s.headline,
+  stats: s.stats,
+  summary: s.summary,
+  challenge: s.before,
+  built: [...s.fabrik.map((x) => `Fabrik: ${x}`), ...s.fibr.map((x) => `FiBr: ${x}`)],
+  timeline: STEPS.map((st, i) => ({ phase: st.title, weeks: `Step ${i + 1}`, detail: st.line })),
+  outcomes: s.now,
+  story: { art: s.art, chips: s.chips, before: s.before, now: s.now, fabrik: s.fabrik, fibr: s.fibr, steps: STEPS, result: s.result },
+});
 
 export const productStories: CaseStudy[] = [
   {
     slug: "polymer-manufacturing-group",
-    title: "From purchase order to cash in one view for a polymer manufacturing group",
+    title: "From purchase order to cash, in one view.",
     industry: "Manufacturing",
     industrySlug: "manufacturing",
+    art: "manufacturing",
+    chips: ["PURCHASE ORDER · MATCHED TO GOODS RECEIVED", "MARGIN BY GRADE · LIVE"],
     client: "A polymer manufacturing group with several plants and legal entities",
-    products: ["Fabrik", "FiBr"],
-    systems: ["Plant ERPs", "Excel production trackers", "Bank feeds", "Finance inbox", "WhatsApp"],
-    solution: "Fabrik + FiBr",
+    summary: "A polymer manufacturer runs purchasing, production and dispatch on Fabrik and its books on FiBr.",
+    systems: ["Plant ERPs", "Excel trackers", "Bank feeds", "Finance inbox", "WhatsApp"],
     headline: { value: "PO to cash", label: "in one live view across every plant" },
     stats: [
-      { value: "One view", label: "Suppliers, production and customers across every plant" },
-      { value: "Review", label: "What month-end close has become" },
-      { value: "By grade", label: "Margin visible by product and customer" },
+      { value: "One view", label: "Across every plant and entity" },
+      { value: "Review", label: "What month-end close became" },
+      { value: "By grade", label: "Margin by product and customer" },
     ],
-    summary: "A polymer manufacturer wove purchasing, production and dispatch into Fabrik and put FiBr on its books, so operations run on one fabric and the close is a review.",
-    challenge: [
-      "Raw-material purchases, production runs and dispatches were tracked in each plant's own ERP and spreadsheets, so nobody saw an order end to end.",
-      "Resin prices move, and margin by grade and customer was only known weeks later, once the books caught up.",
-      "Month-end meant collecting numbers from every plant and rebuilding the group view by hand.",
-    ],
-    built: [
-      "Fabrik: purchase requests, production hand-offs, quality holds and dispatch approvals woven into one flow, with the group's safety and quality standards built into every approval.",
-      "Fabrik: exceptions such as a delayed raw-material delivery or a failed quality check routed to the right owner with the context to decide.",
-      "FiBr: supplier invoices captured as they arrive, matched to purchase orders and goods received, and prepared for approval.",
-      "FiBr: every plant's books and bank accounts reconciled into one group ledger, with intercompany tied out.",
-      "FiBr: a rolling cash forecast that plans raw-material purchases on reconciled numbers.",
-    ],
-    timeline: goLive(
-      "Read-only access to each plant's ERP, bank accounts and the finance inbox. Nothing in the existing setup changed.",
-      "Purchasing, production and dispatch steps mapped into Fabrik; each plant's chart of accounts mapped into one group ledger.",
-      "Historical supplier, bank and intercompany lines reconciled, with every exception flagged for review.",
-      "Work flows through the fabric and transactions are captured as they happen, so the group view stays current.",
-    ),
-    outcomes: [
-      "One view from purchase order to cash, across every plant and entity",
-      "Books kept current, so month-end close is a review instead of a rebuild",
-      "Margin by grade and customer while there is still time to act on it",
-      "A commercial team that spends its time on pricing and customers, not on chasing numbers",
-    ],
+    before: ["Every plant on its own ERP and spreadsheets", "Margin known weeks after resin prices moved", "Month-end rebuilt by hand from every plant"],
+    now: ["One view from purchase order to cash", "Close is a review, not a rebuild", "Margin by grade while there is time to act", "A commercial team focused on pricing and customers"],
+    fabrik: ["Purchase, production and dispatch on one flow", "Safety and quality standards built into approvals", "Exceptions routed to the right owner"],
+    fibr: ["Supplier invoices matched to POs and goods received", "Every plant reconciled into one group ledger", "Cash forecast for raw-material purchases"],
+    result: "One live view, PO to cash",
   },
   {
     slug: "shipping-logistics-group",
-    title: "A shipping and logistics group that tracks money like it tracks cargo",
+    title: "Track money like you track cargo.",
     industry: "Shipping & Logistics",
     industrySlug: "logistics",
+    art: "logistics",
+    chips: ["CARRIER INVOICE · CAPTURED ON ARRIVAL", "CASH VIEW · EVERY CURRENCY"],
     client: "A freight and logistics group operating across several ports and countries",
-    products: ["Fabrik", "FiBr"],
+    summary: "A freight group runs each job on Fabrik while FiBr captures carrier and agent costs as they land.",
     systems: ["Entity books", "Finance inbox", "WhatsApp", "Bank feeds", "Excel job trackers"],
-    solution: "Fabrik + FiBr",
     headline: { value: "As it lands", label: "every carrier and agent cost captured" },
     stats: [
-      { value: "As it lands", label: "Carrier and agent costs captured, not weeks later" },
+      { value: "As it lands", label: "Carrier and agent costs captured" },
       { value: "One view", label: "Cash across entities and currencies" },
-      { value: "Per job", label: "Every charge traced to its quote and shipment" },
+      { value: "Per job", label: "Every charge traced to its quote" },
     ],
-    summary: "A freight group runs each job from quote to delivery on Fabrik, while FiBr captures carrier and agent costs as they land and keeps one cash view across currencies.",
-    challenge: [
-      "Carrier and agent invoices arrived weeks after the shipment, in different currencies.",
-      "Costs could not be matched to shipments until month-end, so job profitability was a guess.",
-      "Disputed charges were hard to trace back to the original quote.",
-    ],
-    built: [
-      "Fabrik: every job runs on one thread from quote to delivery, with hand-offs between offices, agents and carriers tracked instead of chased.",
-      "Fabrik: a dispute playbook that pulls the quote, the job file and the invoice together and routes the case to the right owner.",
-      "FiBr: carrier and agent invoices captured as they land, from the finance inbox and from WhatsApp in the field, in whatever currency they arrive.",
-      "FiBr: invoices matched to quotes and to the bank, with every gap flagged and explained.",
-      "FiBr: one cash view across entities and currencies, kept current.",
-    ],
-    timeline: goLive(
-      "Read-only access to every entity's books and bank accounts, the finance inbox and WhatsApp.",
-      "The job lifecycle mapped into Fabrik, from quote and booking through to delivery and billing.",
-      "Open carrier and agent invoices matched to quotes and to the bank, with gaps flagged.",
-      "New costs are captured as invoices land and each job's margin stays current.",
-    ),
-    outcomes: [
-      "Costs captured as invoices land, not weeks later",
-      "Job profitability visible while the job is still open",
-      "Disputes resolved with the quote, job file and invoice in one place",
-      "One cash view across entities and currencies",
-    ],
+    before: ["Carrier invoices arrived weeks after the shipment", "Costs matched to shipments only at month-end", "Disputed charges hard to trace to the quote"],
+    now: ["Costs captured as invoices land", "Job profit visible while the job is open", "Disputes settled with everything in one place", "One cash view across currencies"],
+    fabrik: ["Each job on one thread, quote to delivery", "Hand-offs between offices, agents and carriers tracked", "A dispute playbook with quote, job file and invoice"],
+    fibr: ["Invoices captured from inbox and WhatsApp, in any currency", "Matched to quotes and to the bank", "One cash view, kept current"],
+    result: "Every job's margin, live",
   },
   {
     slug: "trading-distribution-enterprise",
-    title: "Buy in one currency, sell in another, see it all: a trading and distribution enterprise",
+    title: "Buy in one currency, sell in another, see it all.",
     industry: "Trading & Distribution",
     industrySlug: "trading",
+    art: "trading",
+    chips: ["ORDER RELEASED · WITHIN CREDIT LIMIT", "MARGIN · ONE REPORTING CURRENCY"],
     client: "An import and distribution business buying overseas and selling across several markets",
-    products: ["Fabrik", "FiBr"],
-    systems: ["Accounting books", "Bank feeds in every currency", "Finance inbox", "WhatsApp", "Excel"],
-    solution: "Fabrik + FiBr",
+    summary: "A trading house runs orders, credit and suppliers on Fabrik and its multi-currency books on FiBr.",
+    systems: ["Accounting books", "Multi-currency bank feeds", "Finance inbox", "WhatsApp", "Excel"],
     headline: { value: "As trades happen", label: "margin in one reporting currency" },
     stats: [
-      { value: "One currency", label: "Margin reported as trades happen" },
+      { value: "One currency", label: "Margin as trades happen" },
       { value: "On arrival", label: "Every supplier invoice captured" },
-      { value: "Current", label: "Receivables and payables in one view" },
+      { value: "Current", label: "Receivables and payables" },
     ],
-    summary: "A trading house put its order, credit and supplier workflows on Fabrik and its multi-currency books on FiBr, and now sees margin as trades happen.",
-    challenge: [
-      "Purchases, sales and payments sat in different currencies, so margin moved with every rate.",
-      "Supplier invoices arrived by email and WhatsApp and waited to be booked.",
-      "Receivables and payables lived in spreadsheets that were never quite current, with credit running both ways.",
-    ],
-    built: [
-      "Fabrik: customer orders checked against credit limits and the company's credit policy before they are released, with exceptions sent to the right approver.",
-      "Fabrik: supplier onboarding and purchase approvals on one flow, so buyers know what is approved, pending and blocked.",
-      "FiBr: supplier and customer invoices captured the moment they arrive.",
-      "FiBr: payments matched to invoices across currencies, with every gap flagged.",
-      "FiBr: a cash forecast across every currency, built on reconciled data.",
-    ],
-    timeline: goLive(
-      "Read-only access to the books, every bank account, the finance inbox and WhatsApp.",
-      "Order release, credit approval and purchasing steps mapped into Fabrik.",
-      "Payments matched to invoices across currencies, with every gap flagged.",
-      "Invoices are captured on arrival and the forecast updates as trades happen.",
-    ),
-    outcomes: [
-      "Margin in one reporting currency, as trades happen",
-      "Receivables and payables in one current view, so collections start earlier",
-      "Credit decisions made on today's exposure, not last month's",
-      "A sales team that knows which customers and lines actually make money",
-    ],
+    before: ["Margin moved with every exchange rate", "Supplier invoices waited in email and WhatsApp", "Receivables and payables in stale spreadsheets"],
+    now: ["Margin in one currency, as trades happen", "Collections start earlier", "Credit decided on today's exposure", "Sales knows which customers make money"],
+    fabrik: ["Orders checked against credit policy before release", "Supplier onboarding and purchase approvals on one flow", "Exceptions sent to the right approver"],
+    fibr: ["Invoices captured the moment they arrive", "Payments matched across currencies", "Cash forecast in every currency"],
+    result: "Margin as trades happen",
   },
   {
     slug: "automotive-dealer-group",
-    title: "Every showroom and workshop on one set of numbers for a multi-brand automotive group",
+    title: "Every showroom and workshop, one set of numbers.",
     industry: "Automotive",
     industrySlug: "automotive",
+    art: "dealership",
+    chips: ["INTER-BRANCH TRANSFER · MATCHED", "SALES · SERVICE · PARTS"],
     client: "A multi-brand automotive group with dealerships, service centres and parts operations",
-    products: ["Fabrik", "FiBr"],
-    systems: ["Branch ERPs", "Bank feeds for every entity", "Excel branch trackers", "Finance inbox"],
-    solution: "Fabrik + FiBr",
+    summary: "An automotive group runs transfers and approvals on Fabrik and its branch books on FiBr.",
+    systems: ["Branch ERPs", "Bank feeds", "Excel branch trackers", "Finance inbox"],
     headline: { value: "Same day", label: "visibility of every branch" },
     stats: [
-      { value: "Same day", label: "Every branch visible, not after month-end" },
+      { value: "Same day", label: "Every branch visible" },
       { value: "Side by side", label: "Sales, service and parts" },
-      { value: "Matched", label: "Transfers between branches and entities" },
+      { value: "Matched", label: "Transfers between branches" },
     ],
-    summary: "An automotive group runs vehicle and parts transfers on Fabrik and its branch books on FiBr, so sales, service and parts sit side by side the same day.",
-    challenge: [
-      "Vehicle sales, service and parts each kept their numbers in different places.",
-      "Transfers of vehicles and parts between branches and entities were hard to tie out.",
-      "Management saw branch performance only after month-end.",
-    ],
-    built: [
-      "Fabrik: vehicle and parts transfers between branches run on one flow, with each hand-over recorded and approved.",
-      "Fabrik: service and warranty approvals follow the group's brand standards, so every branch handles them the same way.",
-      "FiBr: every branch and business line, from sales to service to parts, mapped into one structure.",
-      "FiBr: inter-branch transfers and bank lines reconciled, with mismatches flagged and explained.",
-      "FiBr: plain-English answers about any branch, traced to the invoice behind them.",
-    ],
-    timeline: goLive(
-      "Read-only access to each branch's books and every entity's bank accounts.",
-      "Transfer, service and approval steps mapped into Fabrik; every branch and business line mapped into one structure.",
-      "Inter-branch transfers and bank lines reconciled, with mismatches flagged and explained.",
-      "Transactions are captured as they happen, so every branch is visible the same day.",
-    ),
-    outcomes: [
-      "One view across every branch, brand and entity",
-      "Sales, service and parts side by side",
-      "Transfers between branches and entities matched",
-      "Branch managers who act on this week's numbers, and sell on them",
-    ],
+    before: ["Sales, service and parts in different places", "Inter-branch transfers hard to tie out", "Branch performance seen only after month-end"],
+    now: ["One view across branch, brand and entity", "Sales, service and parts side by side", "Transfers matched", "Managers selling on this week's numbers"],
+    fabrik: ["Vehicle and parts transfers on one flow", "Every hand-over recorded and approved", "Brand standards built into service and warranty"],
+    fibr: ["Every branch and business line in one structure", "Transfers and bank lines reconciled", "Answers traced to the invoice behind them"],
+    result: "Every branch, same day",
   },
   {
     slug: "ecommerce-brand",
-    title: "From checkout to the bank without the gap: a direct-to-consumer ecommerce brand",
+    title: "From checkout to the bank, without the gap.",
     industry: "Ecommerce",
     industrySlug: "ecommerce",
+    art: "ecommerce",
+    chips: ["PAYOUT · MATCHED TO ITS ORDERS", "RESTOCK APPROVED · CASH CHECKED"],
     client: "A $25M ARR direct-to-consumer brand selling through its own online store",
-    products: ["Fabrik", "FiBr"],
-    systems: ["Shopify", "Stripe", "Bank feeds", "Supplier invoices from email and WhatsApp"],
-    solution: "Fabrik + FiBr",
+    summary: "A D2C brand runs returns and restocks on Fabrik while FiBr matches every payout and forecasts cash.",
+    systems: ["Shopify", "Stripe", "Bank feeds", "Email", "WhatsApp"],
     headline: { value: "$25M", label: "ARR brand, every payout matched to its orders" },
     stats: [
-      { value: "Every payout", label: "Matched to its orders, fees and refunds" },
-      { value: "As sales happen", label: "Margin visible, not at month-end" },
-      { value: "Planned", label: "Stock purchases on a forecast the team trusts" },
+      { value: "Every payout", label: "Matched to orders, fees and refunds" },
+      { value: "As sales happen", label: "Margin visible" },
+      { value: "Planned", label: "Stock buys on a trusted forecast" },
     ],
-    summary: "A D2C brand uses Fabrik to run returns, restocks and supplier orders, and FiBr to match every payout and forecast the cash for its next stock purchase.",
-    challenge: [
-      "Payouts arrived net of fees and refunds, so they never matched orders line for line.",
-      "Margin was known weeks after the sale, once the books caught up.",
-      "Stock purchases were planned on a cash position nobody fully trusted.",
-    ],
-    built: [
-      "Fabrik: returns, refunds and customer escalations handled on one flow, with the brand's service standards built in.",
-      "Fabrik: restock and supplier-order approvals tied to stock levels and to the cash forecast.",
-      "FiBr: every payout broken back into its orders, fees and refunds, then matched to the bank.",
-      "FiBr: sales, costs and supplier invoices captured as they happen.",
-      "FiBr: a cash forecast built on reconciled data, ready for the next stock purchase.",
-    ],
-    timeline: goLive(
-      "Read-only access to the store, the payment account and the bank.",
-      "Returns, restock and supplier-order steps mapped into Fabrik.",
-      "Historical payouts broken back into orders, fees and refunds and matched to the bank.",
-      "Sales and costs are captured as they happen and the forecast stays current.",
-    ),
-    outcomes: [
-      "Every payout matched to its orders, fees and refunds",
-      "Margin visible as sales happen, not at month-end",
-      "A cash forecast to plan stock purchases on",
-      "A team free to spend on the products and channels that pay back",
-    ],
+    before: ["Payouts never matched orders line for line", "Margin known weeks after the sale", "Stock bought on a cash figure nobody trusted"],
+    now: ["Every payout matched", "Margin as sales happen", "A forecast to plan stock on", "Spend moved to what pays back"],
+    fabrik: ["Returns, refunds and escalations on one flow", "Service standards built in", "Restock approvals tied to stock and cash"],
+    fibr: ["Payouts broken into orders, fees and refunds", "Sales and costs captured as they happen", "Cash forecast for the next stock purchase"],
+    result: "Checkout to bank, matched",
   },
   {
     slug: "retail-group",
-    title: "Every store, every brand, one set of books for a retail group",
+    title: "Every store. Every brand. One set of books.",
     industry: "Retail",
     industrySlug: "retail",
+    art: "retail",
+    chips: ["STORE TAKINGS · RECONCILED DAILY", "STOCK TRANSFER · APPROVED"],
     client: "A multi-brand retail group with stores across several locations",
-    products: ["Fabrik", "FiBr"],
+    summary: "A retail group runs store routines on Fabrik while FiBr reconciles takings, suppliers and stock.",
     systems: ["Store POS", "Group ERP", "Bank feeds", "Finance inbox", "Excel"],
-    solution: "Fabrik + FiBr",
     headline: { value: "One set", label: "of books across every store and brand" },
     stats: [
-      { value: "One set", label: "Of books across every store and brand" },
+      { value: "One set", label: "Of books, every store and brand" },
       { value: "Daily", label: "Takings reconciled to the bank" },
-      { value: "By store", label: "Performance visible while the week is still open" },
+      { value: "By store", label: "Performance while the week is open" },
     ],
-    summary: "A retail group runs store routines and supplier orders on Fabrik, while FiBr reconciles takings, suppliers and stock across every store into one live view.",
-    challenge: [
-      "Each store and brand kept its own takings, supplier and stock records.",
-      "Card takings, cash and bank deposits were matched by hand, days later.",
-      "The group view of store performance arrived after month-end, too late to act on.",
-    ],
-    built: [
-      "Fabrik: store opening and closing routines, stock transfers and supplier orders on one flow, done the same way in every store.",
-      "Fabrik: the group's service and merchandising standards built into the daily routines, so culture reaches the shop floor.",
-      "FiBr: takings from every store reconciled to card settlements and bank deposits.",
-      "FiBr: supplier invoices captured and matched, with stock and spend visible by store and brand.",
-      "FiBr: one live view of profit and cash across the whole group.",
-    ],
-    timeline: goLive(
-      "Read-only access to the POS, the group ERP, bank accounts and the finance inbox.",
-      "Store routines, transfers and supplier orders mapped into Fabrik; every store and brand mapped into one ledger.",
-      "Historical takings, deposits and supplier lines reconciled, with exceptions flagged.",
-      "Takings and costs are captured daily, so every store is current.",
-    ),
-    outcomes: [
-      "Takings, suppliers and stock across the whole group in one live view",
-      "Store performance visible while there is still time to act",
-      "The same standards in every store, practised daily",
-      "Area managers focused on sales, not on reconciling tills",
-    ],
+    before: ["Each store kept its own records", "Takings matched to the bank by hand, days later", "Store performance seen after month-end"],
+    now: ["Takings, suppliers and stock in one live view", "Store performance in time to act", "The same standards in every store", "Area managers focused on sales"],
+    fabrik: ["Opening, closing and transfers done one way", "Service and merchandising standards in daily routines", "Supplier orders on one flow"],
+    fibr: ["Takings reconciled to cards and deposits", "Supplier invoices captured and matched", "Profit and cash across the group, live"],
+    result: "One set of books",
   },
-];
+].map((s) => build(s as Short));

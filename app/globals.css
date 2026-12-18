@@ -607,3 +607,42 @@ html.lenis body {
   .fw-node { opacity: 0.9; }
   .js-reveal .art-draw:not(.is-in) .pv-band { opacity: 1; }
 }
+
+/* ── Story pages ─────────────────────────────────────────────────── */
+/* Flow connector: dashes march from the systems to the products to the result. */
+.flow-line {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: repeating-linear-gradient(90deg, var(--cobalt) 0 7px, transparent 7px 16px);
+  background-size: 16px 2px;
+  animation: flow-x 0.7s linear infinite;
+}
+@keyframes flow-x {
+  to { background-position: 16px 0; }
+}
+@media (max-width: 1023px) {
+  .flow-line {
+    height: 36px;
+    width: 2px;
+    margin-inline: auto;
+    background: repeating-linear-gradient(180deg, var(--cobalt) 0 7px, transparent 7px 16px);
+    background-size: 2px 16px;
+    animation-name: flow-y;
+  }
+}
+@keyframes flow-y {
+  to { background-position: 0 16px; }
+}
+/* Stepper: a line joins the numbered steps on desktop. */
+@media (min-width: 768px) {
+  .stepper > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 48px;
+    right: -24px;
+    height: 2px;
+    background: var(--night-line);
+  }
+}

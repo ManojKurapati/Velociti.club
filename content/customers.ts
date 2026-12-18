@@ -20,6 +20,17 @@ export type CaseStudy = {
   products?: string[];
   /** "What they have now" bullets. */
   outcomes?: string[];
+  /** Short-form content for the visual story layout (Fabrik + FiBr stories). */
+  story?: {
+    art: "manufacturing" | "logistics" | "trading" | "dealership" | "ecommerce" | "retail";
+    chips: [string, string];
+    before: string[];
+    now: string[];
+    fabrik: string[];
+    fibr: string[];
+    steps: { title: string; line: string }[];
+    result: string;
+  };
   client: string;
   systems: string[];
   solution: string;
