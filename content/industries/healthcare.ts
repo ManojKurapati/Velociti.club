@@ -26,12 +26,6 @@ export const healthcare: Industry = {
     { title: "Prior authorisation", body: "Requests assembled from the chart, submitted to the payer and tracked until a decision comes back." },
     { title: "Patient access", body: "Multilingual voice and WhatsApp agents that book, reschedule and answer questions around the clock." },
   ],
-  quote: {
-    text: "Velociti deployed secure clinical claim reasoning agents that reduced manual verification overhead by 35%.",
-    name: "Sarah Jenkins",
-    role: "Director of Clinical Operations, Regional Healthcare Network",
-    approval: "[Confirm written approval to publish name and quote]",
-  },
   pillars: [
     { title: "HIPAA-ready architecture", body: "PHI stays encrypted, access-controlled and logged end to end." },
     { title: "Clinician in the loop", body: "Agents prepare the work; a clinician approves every decision that matters." },

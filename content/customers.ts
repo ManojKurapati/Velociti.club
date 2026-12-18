@@ -99,12 +99,6 @@ const agentCases: CaseStudy[] = [
       { phase: "Engineer your data", weeks: "Weeks 4–10", detail: "[client-approved copy]" },
       { phase: "Move you to AI-native", weeks: "Weeks 11–14", detail: "[client-approved copy]" },
     ],
-    quote: {
-      text: "Velociti deployed secure clinical claim reasoning agents that reduced manual verification overhead by 35%.",
-      name: "Sarah Jenkins",
-      role: "Director of Clinical Operations, Regional Healthcare Network",
-      approval: "[Confirm written approval to publish name and quote]",
-    },
   },
   {
     slug: "auto-loan-underwriting",

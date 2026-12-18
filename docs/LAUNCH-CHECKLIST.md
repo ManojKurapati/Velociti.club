@@ -74,7 +74,6 @@ Everything still needed before and after launch: placeholders, open questions an
 | File | Placeholder(s) |
 |---|---|
 | `content/engineers.ts` | `[Confirm the timelines]`, `[Engineers photo — from a real Velociti photo shoot]` |
-| `content/industries/healthcare.ts` | `[Confirm written approval to publish name and quote]` (Sarah Jenkins) |
 | `content/industries/finance.ts` | `[Client quote]`, `[Name]`, `[Role, Organisation]`, quote-approval note |
 | `content/industries/oil-gas.ts` | `[Client quote]`, `[Name]`, `[Role, Organisation]`, quote-approval note |
 | `content/industries/automotive.ts` | `[Client quote]`, `[Name]`, `[Role, Organisation]`, quote-approval note |
