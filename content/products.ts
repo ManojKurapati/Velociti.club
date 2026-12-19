@@ -34,8 +34,8 @@ export const productsPage = {
   },
   hero: {
     eyebrow: "Products",
-    title: "Two products. One governed foundation.",
-    lead: "Fabrik runs how your company works. FiBr runs how your company thinks about money. Both sit on the systems you already use.",
+    title: "Run the business. Know the numbers.",
+    lead: "Fabrik keeps every team working the way you want the company run. FiBr shows you where your money is today and where it is heading. Both work with the software you already have, so nothing needs replacing.",
   },
   illustrativeLabel: "Illustrative",
   together: {
