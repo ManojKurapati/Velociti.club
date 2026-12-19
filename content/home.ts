@@ -21,7 +21,7 @@ export const home = {
     playLabel: "Play the Velociti film with sound",
   },
   trustedBy: {
-    line: "Trusted by teams in healthcare, energy, biomed and technology",
+    line: "Trusted by teams in finance, energy, healthcare, manufacturing and technology",
     // Only list logos the client has approved. `approved: false` hides the logo.
     logos: [
       { name: "Alera Health", approved: true },
@@ -30,6 +30,13 @@ export const home = {
       { name: "Emersn", approved: true },
       { name: "JCS Info Solutions", approved: true },
       { name: "Bezvada Biomed", approved: true },
+      { name: "African Atlantic", approved: true },
+      { name: "Pohu Labs", approved: true },
+      { name: "Xcelerate", approved: true },
+      { name: "Lazard", approved: true },
+      { name: "Premier Polypack Global", approved: true },
+      { name: "GoMidas", approved: true },
+      { name: "Zenith Group", approved: true },
     ],
   },
   cases: {

@@ -783,7 +783,7 @@ a.card {
   align-items: center;
   gap: 72px;
   padding-right: 72px;
-  animation: marquee 32s linear infinite;
+  animation: marquee 64s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
