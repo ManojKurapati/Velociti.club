@@ -10,7 +10,8 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { ChatLauncher } from "@/components/site/ChatLauncher";
 import { announcement, site } from "@/content/site";
 import { organizationJsonLd } from "@/lib/seo";
-import { ANNOUNCE_KEY, CONSENT_KEY } from "@/lib/storage-keys";
+import { Intro } from "@/components/site/Intro";
+import { ANNOUNCE_KEY, CONSENT_KEY, INTRO_KEY } from "@/lib/storage-keys";
 import "./globals.css";
 
 // Geist Mono only sets 12px labels, so it is not preloaded: keeps the
@@ -45,14 +46,19 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: restores announcement dismissal and cookie choice, arms scroll
-// reveals and starts the one-time hero animation (skipped for reduced motion).
+// reveals and starts the one-time hero animation (skipped for reduced motion). On the first
+// page of a browser session it shows the intro screen instead; the intro starts the hero
+// animation when it closes. If the intro never becomes interactive, it is removed after 5s.
 const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem(${JSON.stringify(
   ANNOUNCE_KEY,
 )})===${JSON.stringify(announcement.id)})d.setAttribute('data-announce-dismissed','');if(localStorage.getItem(${JSON.stringify(
   CONSENT_KEY,
 )}))d.setAttribute('data-consent','')}catch(e){}
 d.classList.add('js-reveal');setTimeout(function(){if(!d.hasAttribute('data-reveal-ready'))d.classList.remove('js-reveal')},4000);
-if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('hero-animate');setTimeout(function(){d.classList.remove('hero-animate')},4200)}})();`;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,intro=false;
+try{intro=!rm&&!sessionStorage.getItem(${JSON.stringify(INTRO_KEY)})}catch(e){}
+if(intro){d.setAttribute('data-intro','');setTimeout(function(){if(!d.hasAttribute('data-intro-ready'))d.removeAttribute('data-intro')},5000)}
+else if(location.pathname==='/'&&!rm){d.classList.add('hero-animate');setTimeout(function(){d.classList.remove('hero-animate')},4200)}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -63,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <JsonLd data={organizationJsonLd} />
       </head>
       <body className="min-h-screen overflow-x-clip">
+        <Intro />
         <a
           href="#main"
           className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
