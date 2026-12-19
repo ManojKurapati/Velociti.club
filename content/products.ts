@@ -34,7 +34,7 @@ export const productsPage = {
   },
   hero: {
     eyebrow: "Products",
-    title: "Run the business. Know the numbers.",
+    title: "Build the momentum. Track the math.",
     lead: "Fabrik keeps every team working the way you want the company run. FiBr shows you where your money is today and where it is heading. Both work with the software you already have, so nothing needs replacing.",
   },
   illustrativeLabel: "Illustrative",
