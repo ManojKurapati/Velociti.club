@@ -33,6 +33,35 @@ export default function Home() {
       <ScrollVideo title={home.video.title} />
       <TrustedBy />
 
+      <Section labelledBy="products-title" className="pb-0 lg:pb-0">
+        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader eyebrow={home.products.eyebrow} title={home.products.title} id="products-title" />
+          <TextLink href={home.products.link.href} className="shrink-0">
+            {home.products.link.label}
+          </TextLink>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {products.map((p) => (
+            <li key={p.id}>
+              <Link href={`/products#${p.id}`} className="card group flex h-full flex-col p-3 transition-colors hover:border-ink/40">
+                {/* Live preview of the product at work */}
+                <span aria-hidden="true" className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] bg-[#0F1520] [&>*]:h-full [&>*]:w-full [&>*]:rounded-none [&>div]:aspect-auto">
+                  {p.id === "fabrik" ? <FabricWeave className="w-full" /> : <PillarVisual kind="live" />}
+                </span>
+                <span className="flex flex-1 flex-col px-5 pb-6 pt-7 lg:px-7 lg:pb-8">
+                <span className="t-mono text-cobalt">{p.category}</span>
+                <span className="mt-6 text-[56px] leading-none text-ink lg:text-[72px]">
+                  <Wordmark text={p.name} />
+                </span>
+                <span className="mt-5 max-w-[420px] text-[18px] leading-snug">{p.summary}</span>
+                <Arrow className="mt-8 text-cobalt transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section labelledBy="cases-title">
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader eyebrow={home.cases.eyebrow} title={home.cases.title} id="cases-title" />
@@ -68,35 +97,6 @@ export default function Home() {
                 <h3 className="mt-auto pt-10 text-[22px] font-semibold leading-tight tracking-[-0.02em]">{c.title}</h3>
                 <p className="mt-2 text-[15px]">{c.proof}</p>
                 <Arrow className="mt-6 text-cobalt transition-transform group-hover:translate-x-1" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section className="pt-0 lg:pt-0" labelledBy="products-title">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeader eyebrow={home.products.eyebrow} title={home.products.title} id="products-title" />
-          <TextLink href={home.products.link.href} className="shrink-0">
-            {home.products.link.label}
-          </TextLink>
-        </div>
-        <ul className="grid gap-4 md:grid-cols-2">
-          {products.map((p) => (
-            <li key={p.id}>
-              <Link href={`/products#${p.id}`} className="card group flex h-full flex-col p-3 transition-colors hover:border-ink/40">
-                {/* Live preview of the product at work */}
-                <span aria-hidden="true" className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] bg-[#0F1520] [&>*]:h-full [&>*]:w-full [&>*]:rounded-none [&>div]:aspect-auto">
-                  {p.id === "fabrik" ? <FabricWeave className="w-full" /> : <PillarVisual kind="live" />}
-                </span>
-                <span className="flex flex-1 flex-col px-5 pb-6 pt-7 lg:px-7 lg:pb-8">
-                <span className="t-mono text-cobalt">{p.category}</span>
-                <span className="mt-6 text-[56px] leading-none text-ink lg:text-[72px]">
-                  <Wordmark text={p.name} />
-                </span>
-                <span className="mt-5 max-w-[420px] text-[18px] leading-snug">{p.summary}</span>
-                <Arrow className="mt-8 text-cobalt transition-transform group-hover:translate-x-1" />
-                </span>
               </Link>
             </li>
           ))}
