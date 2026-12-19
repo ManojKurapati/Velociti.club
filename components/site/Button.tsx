@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
 };
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[16px] font-medium leading-none tracking-[-0.01em] transition-colors duration-150 whitespace-nowrap";
+  "btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[16px] font-medium leading-none tracking-[-0.01em] transition-colors duration-150 whitespace-nowrap";
 
 type Props = {
   href: string;

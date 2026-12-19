@@ -24,34 +24,36 @@ export function TrustedBy() {
   const logos = trustedBy.logos.filter((l) => l.approved);
   if (!logos.length) return null;
   return (
-    <section aria-labelledby="trusted-title" className="border-y border-line py-12 lg:py-16">
+    <section aria-labelledby="trusted-title" data-no-reveal className="border-y border-line py-12 lg:py-16">
       <div className="container-site">
         <h2 id="trusted-title" className="text-center text-[15px] font-normal tracking-normal text-body">
           {trustedBy.line}
         </h2>
-        <ul className="mt-8 grid grid-cols-2 items-center gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
-          {logos.map((l) => {
-            const src = logoSrc(l.name);
-            return (
-              <li
-                key={l.name}
-                className="flex items-center justify-center text-center text-[19px] font-semibold tracking-[-0.03em] text-[#6b6e76] transition-colors hover:text-ink"
-              >
-                {src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={src}
-                    alt={l.name}
-                    loading="lazy"
-                    className="h-9 w-auto max-w-[150px] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
-                  />
-                ) : (
-                  l.name
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        {/* Two copies of the list glide sideways in a loop; the second is hidden from screen readers. */}
+        <div className="marquee mt-8">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined} className="marquee-track">
+              {logos.map((l) => {
+                const src = logoSrc(l.name);
+                return (
+                  <li key={l.name} className="flex shrink-0 items-center justify-center whitespace-nowrap text-[19px] font-semibold tracking-[-0.03em] text-[#6b6e76] transition-colors hover:text-ink">
+                    {src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={src}
+                        alt={l.name}
+                        loading="lazy"
+                        className="h-9 w-auto max-w-[150px] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
+                      />
+                    ) : (
+                      l.name
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   );

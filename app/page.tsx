@@ -10,6 +10,9 @@ import { ScrollVideo } from "@/components/home/ScrollVideo";
 import { TrustedBy } from "@/components/home/TrustedBy";
 import { CaseCarousel } from "@/components/home/CaseCarousel";
 import { OperatingLayerDiagram } from "@/components/home/OperatingLayerDiagram";
+import { HowWeWork } from "@/components/home/HowWeWork";
+import { FabricWeave } from "@/components/products/FabricWeave";
+import { PillarVisual } from "@/components/products/PillarVisual";
 import { IndustryTiles } from "@/components/home/IndustryTiles";
 import { LegacyAnchorRedirect } from "@/components/home/LegacyAnchorRedirect";
 import { Section, SectionHeader } from "@/components/site/Section";
@@ -40,7 +43,9 @@ export default function Home() {
         <CaseCarousel cases={caseStudies} />
       </Section>
 
-      <Section tone="night" labelledBy="layer-title">
+      <HowWeWork eyebrow={home.howWeWork.eyebrow} title={home.howWeWork.title} steps={home.howWeWork.steps} />
+
+      <Section tone="night" labelledBy="layer-title" className="border-t border-night-line">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-20">
           <div>
             <SectionHeader eyebrow={home.operatingLayer.eyebrow} title={home.operatingLayer.title} id="layer-title" />
@@ -79,13 +84,19 @@ export default function Home() {
         <ul className="grid gap-4 md:grid-cols-2">
           {products.map((p) => (
             <li key={p.id}>
-              <Link href={`/products#${p.id}`} className="card group flex h-full flex-col p-8 transition-colors hover:border-ink/40 lg:p-10">
+              <Link href={`/products#${p.id}`} className="card group flex h-full flex-col p-3 transition-colors hover:border-ink/40">
+                {/* Live preview of the product at work */}
+                <span aria-hidden="true" className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] bg-[#0F1520] [&>*]:h-full [&>*]:w-full [&>*]:rounded-none [&>div]:aspect-auto">
+                  {p.id === "fabrik" ? <FabricWeave className="w-full" /> : <PillarVisual kind="live" />}
+                </span>
+                <span className="flex flex-1 flex-col px-5 pb-6 pt-7 lg:px-7 lg:pb-8">
                 <span className="t-mono text-cobalt">{p.category}</span>
-                <span className="mt-8 text-[56px] leading-none text-ink lg:text-[72px]">
+                <span className="mt-6 text-[56px] leading-none text-ink lg:text-[72px]">
                   <Wordmark text={p.name} />
                 </span>
                 <span className="mt-5 max-w-[420px] text-[18px] leading-snug">{p.summary}</span>
                 <Arrow className="mt-8 text-cobalt transition-transform group-hover:translate-x-1" />
+                </span>
               </Link>
             </li>
           ))}

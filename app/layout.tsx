@@ -11,6 +11,7 @@ import { ChatLauncher } from "@/components/site/ChatLauncher";
 import { announcement, site } from "@/content/site";
 import { organizationJsonLd } from "@/lib/seo";
 import { Intro } from "@/components/site/Intro";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { ANNOUNCE_KEY, CONSENT_KEY, INTRO_KEY } from "@/lib/storage-keys";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="min-h-screen overflow-x-clip">
         <Intro />
+        <ScrollProgress />
         <a
           href="#main"
           className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

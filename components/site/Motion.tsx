@@ -20,6 +20,7 @@ const AUTO_REVEAL = [
  *  - scroll reveals (`.reveal`, plus auto-tagged blocks that start below the fold,
  *    staggered across each row of a grid),
  *  - line illustrations that draw themselves (`.art-draw`),
+ *  - step sequences that play on first view (`.seq`) and a cursor glow on dark cards,
  *  - smooth scrolling on desktop pointers (Lenis, loaded after first paint).
  * Everything is skipped under prefers-reduced-motion.
  */
@@ -46,6 +47,20 @@ export function Motion() {
     };
   }, []);
 
+  // Dark cards: a soft glow follows the cursor (position handed to CSS as --mx / --my).
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".card-night");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -58,7 +73,7 @@ export function Motion() {
     }
 
     if (reduce || !("IntersectionObserver" in window)) {
-      document.querySelectorAll(".reveal, .art-draw").forEach((el) => el.classList.add("is-in"));
+      document.querySelectorAll(".reveal, .art-draw, .seq").forEach((el) => el.classList.add("is-in"));
       root.setAttribute("data-reveal-ready", "");
       return;
     }
@@ -91,7 +106,7 @@ export function Motion() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
     );
-    document.querySelectorAll<HTMLElement>(".reveal:not(.is-in), .art-draw:not(.is-in)").forEach((el) => io.observe(el));
+    document.querySelectorAll<HTMLElement>(".reveal:not(.is-in), .art-draw:not(.is-in), .seq:not(.is-in)").forEach((el) => io.observe(el));
     root.setAttribute("data-reveal-ready", "");
     return () => io.disconnect();
   }, [pathname]);

@@ -172,7 +172,7 @@ export function Nav() {
         id={menuId}
         hidden={!menuOpen}
         data-lenis-prevent
-        className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-paper lg:hidden"
+        className="mobile-menu fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-paper lg:hidden"
       >
         <nav aria-label="Mobile" className="container-site flex min-h-full flex-col pb-10 pt-4">
           <ul className="divide-y divide-line border-b border-line">

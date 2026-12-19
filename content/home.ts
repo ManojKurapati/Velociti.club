@@ -67,6 +67,15 @@ export const home = {
     title: "Software that runs the company with you.",
     link: { label: "Explore products", href: "/products" },
   },
+  howWeWork: {
+    eyebrow: "How we work",
+    title: "From how you work today to AI running in production.",
+    steps: [
+      { n: "01", title: "Map the work", body: "We sit with your teams and map how the work really gets done: every system, handoff and workaround." },
+      { n: "02", title: "Build around it", body: "We build AI agents on your real data and show them working on one process, not on a slide." },
+      { n: "03", title: "Run it in production", body: "We harden it with approvals, audit logs and monitoring, then hand your team the code and the keys." },
+    ],
+  },
   twoUp: [
     {
       eyebrow: "We build it",

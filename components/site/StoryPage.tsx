@@ -74,24 +74,24 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
         <h2 id="change-title" className="sr-only">
           What changed
         </h2>
-        <div className="grid gap-4 lg:grid-cols-[1fr_auto_1.15fr] lg:items-stretch">
-          <div className="card p-8 lg:p-10">
+        <div className="seq change grid gap-4 lg:grid-cols-[1fr_auto_1.15fr] lg:items-stretch">
+          <div className="change-before card p-8 lg:p-10">
             <p className="t-mono text-body">Before</p>
             <ul className="mt-6 space-y-5">
               {s.before.map((b) => (
                 <li key={b} className="flex gap-3.5 text-[19px] leading-snug text-body">
                   <Cross className="mt-1.5 shrink-0 text-[#B4523F]" />
-                  {b}
+                  <span className="change-strike">{b}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div aria-hidden="true" className="flex items-center justify-center">
-            <span className="inline-flex h-12 w-12 rotate-90 items-center justify-center rounded-full bg-ink text-white lg:rotate-0">
+            <span className="change-arrow inline-flex h-12 w-12 rotate-90 items-center justify-center rounded-full bg-ink text-white lg:rotate-0">
               <Arrow />
             </span>
           </div>
-          <div className="rounded-[20px] bg-cobalt p-8 text-white lg:p-10">
+          <div className="change-now rounded-[20px] bg-cobalt p-8 text-white lg:p-10">
             <p className="t-mono text-white">Now</p>
             <ul className="mt-6 space-y-5">
               {s.now.map((n) => (
