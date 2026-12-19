@@ -43,7 +43,7 @@ export function TrustedBy() {
                         src={src}
                         alt={l.name}
                         loading="lazy"
-                        className="h-9 w-auto max-w-[150px] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
+                        className="h-9 w-auto max-w-none object-contain opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
                       />
                     ) : (
                       l.name
