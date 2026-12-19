@@ -24,6 +24,8 @@ export type CaseStudy = {
   story?: {
     /** Illustration for the hero; without one, the industry's photo or drawing is used. */
     art?: "manufacturing" | "logistics" | "trading" | "dealership" | "ecommerce" | "retail";
+    /** Photo for the hero and card, shown in place of the illustration. See content/story-photos.ts. */
+    photo?: { base: string; widths: number[]; alt: string };
     chips: [string, string];
     before: string[];
     now: string[];

@@ -13,7 +13,7 @@ export const mining: Industry = {
     title: "Fewer stoppages. Safer shifts.",
     lead: "Agents that watch fleet and plant telemetry, predict equipment failures, draft safety and shift reports, and keep mine planning in step with what is happening on site — with a supervisor approving every action.",
   },
-  imageAlt: "An open-pit mine with haul trucks",
+  imageAlt: "Haul trucks on the ramps of an open-pit mine at dusk",
   artChips: ["HAUL TRUCK 214 · BEARING TEMP RISING", "SHIFT REPORT · READY 06:00"],
   stats: [
     { value: "−20%", label: "Unplanned equipment downtime" },

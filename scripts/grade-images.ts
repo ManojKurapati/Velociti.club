@@ -3,9 +3,9 @@
  * AVIF + WebP at 2400w, 1600w and 800w (no upscaling; smaller sources also
  * get a rendition at their own width) next to the original.
  *
- *   1. Desaturate to ~70%
- *   2. Cool the white balance slightly
- *   3. Lift the blacks to #0B0D12
+ *   1. Desaturate to ~85%
+ *   2. Warm the white balance slightly
+ *   3. Lift the blacks to a soft warm black (#0F0D0B)
  *
  * Usage: npm run grade-images            (all JPG/PNG under public/images)
  *        npm run grade-images -- path.jpg (specific files)
@@ -19,7 +19,7 @@ import sharp from "sharp";
 
 const ROOT = path.join(process.cwd(), "public/images");
 const WIDTHS = [2400, 1600, 800];
-const BLACK = [0x0b, 0x0d, 0x12]; // night
+const BLACK = [0x0f, 0x0d, 0x0b]; // soft warm black
 
 function walk(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -35,12 +35,12 @@ async function grade(file: string) {
   const base = file.replace(/\.(jpe?g|png)$/i, "");
   const graded = sharp(file)
     .rotate()
-    .modulate({ saturation: 0.7 })
-    // Cool: pull red down a touch, push blue up a touch.
+    .modulate({ saturation: 0.85 })
+    // Warm: push red up a touch, pull blue down a touch.
     .recomb([
-      [0.96, 0.02, 0.0],
+      [1.03, 0.01, 0.0],
       [0.0, 1.0, 0.0],
-      [0.0, 0.02, 1.04],
+      [0.0, 0.03, 0.94],
     ])
     // Lift blacks: out = in * (255 - b) / 255 + b, per channel.
     .linear(

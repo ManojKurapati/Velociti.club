@@ -5,12 +5,12 @@ import { track } from "@/lib/analytics";
 
 const POSTER = "/video/velociti-poster.webp";
 
-function Sources() {
+/** `hd` adds the 1080p file for the lightbox on larger screens, where the on-screen text needs it. */
+function Sources({ hd }: { hd?: boolean }) {
   return (
     <>
-      <source src="/video/velociti-480.webm" type="video/webm" media="(max-width: 767px)" />
       <source src="/video/velociti-480.mp4" type="video/mp4" media="(max-width: 767px)" />
-      <source src="/video/velociti-720.webm" type="video/webm" />
+      {hd && <source src="/video/velociti-1080.mp4" type="video/mp4" media="(min-width: 1024px)" />}
       <source src="/video/velociti-720.mp4" type="video/mp4" />
     </>
   );
@@ -185,7 +185,7 @@ export function ScrollVideo({ title, playLabel }: { title: string; playLabel: st
             </svg>
           </button>
           <video ref={lightboxVideoRef} className="aspect-video w-full rounded-[12px] bg-night" controls playsInline preload="none" poster={POSTER}>
-            <Sources />
+            <Sources hd />
           </video>
         </div>
       </dialog>

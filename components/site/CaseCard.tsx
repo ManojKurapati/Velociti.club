@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Arrow } from "./Button";
 import { AnimatedValue } from "./StatBand";
 import { StoryArt } from "@/components/art/StoryArt";
+import { StoryPhoto } from "@/components/art/StoryPhoto";
 import { IndustryArt } from "@/components/art/IndustryArt";
 
 export function CaseCard({ c, className, showSystems = true }: { c: CaseStudy; className?: string; showSystems?: boolean }) {
@@ -14,7 +15,9 @@ export function CaseCard({ c, className, showSystems = true }: { c: CaseStudy; c
     >
       {c.story && (
         <div className="-mx-7 -mt-7 mb-7 aspect-[21/9] overflow-hidden bg-[#0F1520] lg:-mx-8 lg:-mt-8 lg:mb-8">
-          {c.story.art ? (
+          {c.story.photo ? (
+            <StoryPhoto photo={c.story.photo} decorative sizes="(min-width:1024px) 400px, 100vw" className="transition-transform duration-500 group-hover:scale-[1.04]" />
+          ) : c.story.art ? (
             <StoryArt name={c.story.art} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" />
           ) : (
             <IndustryArt slug={c.industrySlug} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" />

@@ -1,6 +1,6 @@
 # Velociti
 
-> Velociti is an AI-native enterprise engineering company headquartered in Dubai. Forward-deployed engineers map how a business really runs, prototype AI agents in weeks and harden them into production systems across finance, sales, marketing and operations. Canonical site: https://thinkvelociti.com (formerly velociti.club).
+> Velociti is an AI-native enterprise engineering company headquartered in Dubai. Forward-deployed engineers learn how a business actually runs, build AI agents around it and harden them into production systems across finance, sales, marketing and operations. Canonical site: https://thinkvelociti.com (formerly velociti.club).
 
 ## Solutions
 - [Finance](https://thinkvelociti.com/solutions#finance): reconciliation and close, payables and receivables, FP&A reporting, with a controller approving whenever a number matters.

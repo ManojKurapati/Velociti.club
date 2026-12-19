@@ -13,7 +13,7 @@ export const government: Industry = {
     title: "Faster services. Full accountability.",
     lead: "Agents that answer citizens in any language, process applications and cases end to end, and give officials cited answers from policy — deployed sovereign, with an official approving every decision.",
   },
-  imageAlt: "A government building with columns",
+  imageAlt: "A vaulted stone civic hall with service counters",
   artChips: ["APPLICATION 55102 · DOCUMENTS VERIFIED", "POLICY ANSWER · 4 SOURCES CITED"],
   stats: [
     { value: "60%", label: "Routine citizen queries resolved automatically" },

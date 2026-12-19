@@ -9,7 +9,7 @@ export const site = {
   domain: "thinkvelociti.com",
   url: "https://thinkvelociti.com",
   description:
-    "Velociti is an AI-native enterprise engineering company. Forward-deployed engineers map how a business really runs, prototype AI agents in weeks and harden them into production systems across finance, sales, marketing and operations.",
+    "Velociti is an AI-native enterprise engineering company. Forward-deployed engineers learn how a business actually runs, build AI agents around it and harden them into production systems across finance, sales, marketing and operations.",
   calendlyUrl: "https://calendly.com/manojkurapati96/30min",
   email: "info@velociti.club",
   whatsapp: { display: "+971 58 546 9969", href: "https://wa.me/971585469969" },

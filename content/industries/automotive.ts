@@ -13,7 +13,7 @@ export const automotive: Industry = {
     title: "Catch the defect at the station, not the dealer.",
     lead: "Computer-vision agents that inspect every unit on the line in real time and feed results back to your PLCs — plus agents that clear the supplier paperwork behind them.",
   },
-  imageAlt: "Robotic arms assembling a car chassis on a factory line",
+  imageAlt: "Robots welding car bodies on an assembly line",
   artChips: ["STATION 14 · SCAN PASS", "WELD SEAM · 0.3MM OFFSET"],
   stats: [
     { value: "Real-time", label: "Defects flagged at the station" },

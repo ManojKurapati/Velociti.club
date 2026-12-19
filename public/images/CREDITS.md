@@ -5,7 +5,11 @@ All photos are from Unsplash under the Unsplash Licence (free commercial use, no
 Download each at full size via the photo page's **Download** button, save to the path below, then run `npm run grade-images`.
 Until a graded photo exists, the site shows the brand line illustration for that slot. If only one of an industry's two photos exists, it is used for both slots.
 
-**Received so far:** healthcare-hero, healthcare-alt, finance-alt, automotive-alt, oil-gas-alt, pharma-hero, education-alt, trust-servers, about-dubai. Still needed: finance-hero, oil-gas-hero, automotive-hero, pharma-alt, hospitality-hero, hospitality-alt, education-hero.
+**Received so far:** healthcare-hero, healthcare-alt, finance-alt, automotive-alt, oil-gas-alt, pharma-hero, education-alt, trust-servers, about-dubai.
+
+**Supplied by Velociti on 19 Dec 2026** (source and licence to be confirmed by Velociti; they are not the Unsplash photos listed below): industries/mining-hero, government-hero, hospitality-hero, hospitality-alt, finance-hero, automotive-hero, oil-gas-hero, education-hero, pharma-alt, and the case-study photos stories/manufacturing, logistics, trading, dealership, ecommerce, retail.
+
+Still needed: mining-alt, government-alt, and all people photos.
 
 | File | Unsplash page | Photographer |
 |---|---|---|

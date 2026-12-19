@@ -13,7 +13,7 @@ export const hospitality: Industry = {
     title: "Every guest answered. In their language.",
     lead: "Voice, chat and WhatsApp agents that answer guests in any language and act in your PMS — plus agents that build revenue reports and keep bookings moving overnight.",
   },
-  imageAlt: "A luxury hotel lobby with a glass ceiling",
+  imageAlt: "A hotel lobby in warm evening light",
   artChips: ["GUEST 7712 · LATE CHECKOUT CONFIRMED", "RevPAR REPORT · READY 06:00"],
   stats: [
     { value: "65%", label: "Guest queries resolved without a handoff" },

@@ -13,7 +13,7 @@ export const education: Industry = {
     title: "Less admin. More time for students.",
     lead: "Agents that answer applicants, help staff find what they need and clear the administrative work behind them — connected to your SIS and LMS, with staff approving what matters.",
   },
-  imageAlt: "A long sunlit library hallway",
+  imageAlt: "Students at long tables in a timber-lined university library",
   artChips: ["APPLICANT 3308 · DOCUMENTS COMPLETE", "POLICY ANSWER · 3 SOURCES CITED"],
   stats: [
     { value: "80%", label: "Applicant queries answered instantly" },

@@ -49,7 +49,7 @@ Everything still needed before and after launch: placeholders, open questions an
 ### Photos and video
 - [ ] Download the Unsplash photos listed in `public/images/CREDITS.md` (the build sandbox could not reach unsplash.com), save them under the listed names, and run `npm run grade-images`. Pages switch from line illustrations to graded photos automatically.
 - [ ] Book the Velociti photo shoot: founder, team and Engineers photos.
-- [ ] Video: the source `Velociti.mp4` is 1280×720 and 10 s, so 720p is the top rendition (no 1080p was produced). Supply a 1080p master and run `SRC=master.mov npm run encode-video` to add one. The film also carries a sparkle watermark in the bottom-right corner (it looks like an AI-video-tool mark). Confirm the licence, or get a clean export.
+- [ ] Video: the Home film is the 30 s 1080p explainer supplied on 19 Dec 2026, served as 480p, 720p and (lightbox, desktop) 1080p MP4. Confirm the soundtrack is licensed.
 
 ---
 

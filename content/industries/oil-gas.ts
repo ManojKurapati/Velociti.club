@@ -13,7 +13,7 @@ export const oilGas: Industry = {
     title: "Fix it before it fails.",
     lead: "Agents that watch well and valve telemetry, predict failures and raise maintenance work in SAP PM — with a planner approving every order before a crew rolls out.",
   },
-  imageAlt: "An offshore oil rig at night",
+  imageAlt: "A refinery lit up at twilight beside the water",
   artChips: ["VALVE V-117 · PRESSURE DRIFT", "WORK ORDER DRAFTED · SAP PM"],
   stats: [
     { value: "Early", label: "Failing valves flagged ahead of time" },

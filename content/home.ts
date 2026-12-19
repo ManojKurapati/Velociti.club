@@ -4,13 +4,13 @@ export const home = {
   meta: {
     title: "Velociti — AI-native enterprise engineering",
     description:
-      "Our forward-deployed engineers map how your business really runs, prototype AI agents in weeks, and harden them into production systems across finance, sales, marketing and operations.",
+      "Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations.",
   },
   hero: {
     eyebrow: "AI-native enterprise engineering",
     lines: ["Think Big.", "Think Different.", "Think Velociti."],
     subhead:
-      "Our forward-deployed engineers map how your business really runs, prototype AI agents in weeks, and harden them into production systems across finance, sales, marketing and operations.",
+      "Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations.",
     primary: { label: "Book an AI workflow audit", href: "/contact" },
     secondary: { label: "Explore solutions", href: "/solutions" },
     chips: ["Compliance-ready architecture", "Human-in-the-loop approvals", "Airgapped deployments"],

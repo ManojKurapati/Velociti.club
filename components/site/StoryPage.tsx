@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/customers";
 import { StoryArt } from "@/components/art/StoryArt";
+import { StoryPhoto } from "@/components/art/StoryPhoto";
 import { IndustryImage } from "@/components/art/IndustryImage";
 import { getIndustry } from "@/content/industries";
 import { copy, hasCopy } from "./Copy";
@@ -33,7 +34,7 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
   const isProduct = !!(s.fabrik && s.fibr);
   return (
     <>
-      {/* Dark hero with the industry illustration */}
+      {/* Dark hero with the story photo or illustration */}
       <section className="night bg-night pb-28 pt-12 text-night-body lg:pb-36 lg:pt-16">
         <div className="container-site">
           <Breadcrumbs tone="night" items={[{ name: "Home", path: "/" }, { name: "Customers", path: "/customers" }, { name: c.industry, path }]} />
@@ -49,7 +50,9 @@ export function StoryPage({ c, related }: { c: CaseStudy; related: CaseStudy[] }
           <h1 className="mt-6 max-w-[980px] text-[clamp(40px,6vw,88px)] font-semibold leading-[1] tracking-[-0.04em] text-white">{c.title}</h1>
           {hasCopy(c.client) && <p className="mt-6 max-w-[620px] text-[18px] leading-relaxed">{copy(c.client)}{c.weeks ? ` · ${c.weeks} weeks from kickoff to production` : "."}</p>}
           <div className="relative mt-12 h-[220px] overflow-hidden rounded-[24px] border border-night-line sm:h-auto sm:aspect-[21/9]">
-            {s.art ? (
+            {s.photo ? (
+              <StoryPhoto photo={s.photo} priority sizes="(min-width:1248px) 1200px, 100vw" />
+            ) : s.art ? (
               <StoryArt name={s.art} chips={s.chips} className="h-full w-full" />
             ) : (
               <>

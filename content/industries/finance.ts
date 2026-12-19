@@ -13,7 +13,7 @@ export const finance: Industry = {
     title: "Faster decisions. Every one on the record.",
     lead: "Agents that assemble underwriting files, screen customers and reconcile ledgers inside your core systems — with an underwriter or analyst approving each decision and a full audit trail behind it.",
   },
-  imageAlt: "A stepped glass office tower",
+  imageAlt: "Glass office towers in a financial district",
   artChips: ["FILE 2290 · READY FOR REVIEW", "AUDIT LOG · EVERY DECISION"],
   stats: [
     { value: "Review-ready", label: "Underwriting files assembled for you" },

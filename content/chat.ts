@@ -28,7 +28,7 @@ export const chatFaq: ChatFaq[] = [
     url: "/",
     keywords: ["what", "do", "velociti", "about", "service", "offer", "overview", "who"],
     answer:
-      "Velociti is an AI-native enterprise engineering company. Our forward-deployed engineers map how your business really runs, prototype AI agents in weeks, and harden them into production systems across finance, sales, marketing and operations — on the systems and data you already run.",
+      "Velociti is an AI-native enterprise engineering company. Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations — on the systems and data you already run.",
   },
   {
     id: "faq-audit",

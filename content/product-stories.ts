@@ -7,6 +7,7 @@
  * measured figures to `stats` only once the client has approved them.
  */
 import type { CaseStudy } from "./customers";
+import { storyPhotos } from "./story-photos";
 
 type Short = {
   slug: string;
@@ -53,7 +54,7 @@ const build = (s: Short): CaseStudy => ({
   built: [...s.fabrik.map((x) => `Fabrik: ${x}`), ...s.fibr.map((x) => `FiBr: ${x}`)],
   timeline: STEPS.map((st, i) => ({ phase: st.title, weeks: `Step ${i + 1}`, detail: st.line })),
   outcomes: s.now,
-  story: { art: s.art, chips: s.chips, before: s.before, now: s.now, fabrik: s.fabrik, fibr: s.fibr, steps: STEPS, result: s.result },
+  story: { art: s.art, photo: s.art && storyPhotos[s.art], chips: s.chips, before: s.before, now: s.now, fabrik: s.fabrik, fibr: s.fibr, steps: STEPS, result: s.result },
 });
 
 export const productStories: CaseStudy[] = [
