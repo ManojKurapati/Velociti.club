@@ -243,11 +243,20 @@ const agentStories: Record<string, Omit<NonNullable<CaseStudy["story"]>, "steps"
   },
 };
 
+// Photos for the agent case studies: each industry's second photo, as graded by `npm run grade-images`.
+const industryPhoto = (slug: string, alt: string) => ({ base: `/images/industries/${slug}-alt`, widths: [800, 1600, 2000], alt });
+const agentPhotos: Record<string, NonNullable<NonNullable<CaseStudy["story"]>["photo"]>> = {
+  "clinical-claim-pre-verification": industryPhoto("healthcare", "Two surgeons operating under theatre lights"),
+  "auto-loan-underwriting": industryPhoto("finance", "Market charts across a wall of trading screens"),
+  "predictive-valve-telemetry": industryPhoto("oil-gas", "An offshore rig at sunset"),
+  "assembly-line-anomaly-detection": industryPhoto("automotive", "Orange robot arms along a car assembly line"),
+};
+
 export const caseStudies: CaseStudy[] = [
   ...productStories,
   ...agentCases.map((c) =>
     agentStories[c.slug]
-      ? { ...c, story: { ...agentStories[c.slug], steps: c.timeline.map((t, i) => ({ title: t.phase, when: t.weeks, line: PHASE_LINES[i] ?? "" })) } }
+      ? { ...c, story: { ...agentStories[c.slug], photo: agentPhotos[c.slug], steps: c.timeline.map((t, i) => ({ title: t.phase, when: t.weeks, line: PHASE_LINES[i] ?? "" })) } }
       : c,
   ),
 ];
