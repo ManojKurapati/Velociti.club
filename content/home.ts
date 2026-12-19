@@ -52,7 +52,7 @@ export const home = {
   },
   build: {
     eyebrow: "What we build",
-    title: "Agents for every critical function. One governed foundation.",
+    title: "AI that handles the work in every critical function. One set of controls.",
     cards: [
       { title: "Finance", proof: "Close · Reconciliation · FP&A", href: "/solutions#finance" },
       { title: "Sales", proof: "Outbound · Inbound · CRM hygiene", href: "/solutions#sales" },
