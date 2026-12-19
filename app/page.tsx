@@ -30,7 +30,7 @@ export default function Home() {
     <>
       <LegacyAnchorRedirect />
       <HeroThink />
-      <ScrollVideo title={home.video.title} playLabel={home.video.playLabel} />
+      <ScrollVideo title={home.video.title} />
       <TrustedBy />
 
       <Section labelledBy="cases-title">

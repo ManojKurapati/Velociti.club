@@ -92,12 +92,13 @@ These are the Mixpanel events currently tracked in this project. **All new Mixpa
 | `consent_granted` | User clicks Accept on cookie banner | `consent_type`, `platform` | [`components/CookieBanner.tsx`](file:///Users/klm/Velociti.club/components/CookieBanner.tsx) |
 | `calendly_link_clicked` | User clicks any Calendly booking link | `url`, `text`, `location` | [`components/CookieBanner.tsx`](file:///Users/klm/Velociti.club/components/CookieBanner.tsx) |
 | `cta_clicked` | User clicks any link carrying `data-track` (buttons, nav CTA, CTA bands) | `cta_text`, `destination`, `location` | [`components/CookieBanner.tsx`](file:///Users/klm/Velociti.club/components/CookieBanner.tsx) (delegated listener) |
-| `video_played` | User opens the Home film lightbox with sound | `video_name`, `location`, `is_lightbox` | [`components/home/ScrollVideo.tsx`](file:///Users/klm/Velociti.club/components/home/ScrollVideo.tsx) |
 | `lead_submitted` | Workflow-audit form accepted by the lead endpoint (after `identify`) | `industry`, `company_size`, `country`, `automation_interests`, `is_free_email` | [`components/site/ContactForm.tsx`](file:///Users/klm/Velociti.club/components/site/ContactForm.tsx) |
 | `meeting_booked` | Calendly embed posts `calendly.event_scheduled` | `meeting_type`, `location` | [`components/site/CalendlyEmbed.tsx`](file:///Users/klm/Velociti.club/components/site/CalendlyEmbed.tsx) |
 | `chat_opened` | Visitor opens the site chat ("Ask Velociti") | `location` | [`components/site/ChatLauncher.tsx`](file:///Users/klm/Velociti.club/components/site/ChatLauncher.tsx) |
 | `chat_question_answered` | The chat responds to a question (the question text is never sent) | `is_answered`, `matched_topic` | [`components/site/ChatPanel.tsx`](file:///Users/klm/Velociti.club/components/site/ChatPanel.tsx) |
 | `form_submitted` | Trust Center document request, vulnerability report or careers open application accepted | `form_type`, `location` | [`components/site/SimpleForm.tsx`](file:///Users/klm/Velociti.club/components/site/SimpleForm.tsx) |
+
+`video_played` was retired when the Home film became a muted background video with no player.
 
 `club_application_submitted` was retired with the old `/curious` page (the club application form no longer exists).
 

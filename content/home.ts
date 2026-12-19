@@ -18,7 +18,6 @@ export const home = {
   video: {
     eyebrow: "See Velociti at work",
     title: "See Velociti at work",
-    playLabel: "Play the Velociti film with sound",
   },
   trustedBy: {
     line: "Trusted by teams in finance, energy, healthcare, manufacturing and technology",

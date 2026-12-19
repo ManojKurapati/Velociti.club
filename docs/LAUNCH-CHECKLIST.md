@@ -49,7 +49,7 @@ Everything still needed before and after launch: placeholders, open questions an
 ### Photos and video
 - [ ] Download the Unsplash photos listed in `public/images/CREDITS.md` (the build sandbox could not reach unsplash.com), save them under the listed names, and run `npm run grade-images`. Pages switch from line illustrations to graded photos automatically.
 - [ ] Book the Velociti photo shoot: founder, team and Engineers photos.
-- [ ] Video: the Home film is the 30 s 1080p explainer supplied on 19 Dec 2026, served as 480p, 720p and (lightbox, desktop) 1080p MP4. Confirm the soundtrack is licensed.
+- [x] Video: the Home film is the 30 s explainer supplied on 19 Dec 2026, shown as a muted, looping background band (480p, 720p and 1080p MP4). No player and no sound.
 
 ---
 
