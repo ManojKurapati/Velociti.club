@@ -647,7 +647,8 @@ html.lenis body {
   }
 }
 
-/* Intro screen: shown only while the boot script has set html[data-intro]. */
+/* Intro: plays once per browser session while the boot script has set html[data-intro].
+   Total length 2.2s; keep in step with INTRO_MS in app/layout.tsx. */
 .intro {
   display: none;
 }
@@ -659,13 +660,12 @@ html[data-intro] .intro {
   inset: 0;
   z-index: 200;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 44px;
   overflow: hidden;
   background: #000;
   color: #fff;
+  animation: intro-wipe 0.55s cubic-bezier(0.7, 0, 0.2, 1) 1.65s both;
 }
 .intro-word {
   font-size: clamp(56px, 15vw, 176px);
@@ -673,42 +673,7 @@ html[data-intro] .intro {
   line-height: 1;
   letter-spacing: -0.055em;
   will-change: transform, filter;
-}
-.intro-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  transition: opacity 0.2s ease;
-}
-.intro-enter {
-  min-width: 168px;
-  border-radius: 999px;
-  background: #fff;
-  padding: 15px 36px;
-  font-size: 17px;
-  font-weight: 500;
-  color: #000;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-.intro-enter:hover {
-  transform: scale(1.04);
-  background: #dfe4ff;
-}
-.intro-skip {
-  padding: 6px 10px;
-  font-size: 14px;
-  color: #a9adb8;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.intro-skip:hover {
-  color: #fff;
-}
-.intro-enter:focus-visible,
-.intro-skip:focus-visible {
-  outline: 2px solid var(--cobalt-on-night);
-  outline-offset: 4px;
+  animation: intro-pass 1.85s linear both;
 }
 .intro-streaks span {
   position: absolute;
@@ -718,36 +683,20 @@ html[data-intro] .intro {
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.85), transparent);
   opacity: 0;
   transform: translateX(-60vw);
-}
-.intro-streaks span:nth-child(1) { top: 24%; }
-.intro-streaks span:nth-child(2) { top: 39%; width: 62vw; }
-.intro-streaks span:nth-child(3) { top: 55%; background: linear-gradient(90deg, transparent, var(--cobalt-on-night), transparent); }
-.intro-streaks span:nth-child(4) { top: 68%; width: 54vw; }
-.intro-streaks span:nth-child(5) { top: 82%; width: 36vw; }
-
-/* After the tap: the word leans back, speeds off to the right, and the screen wipes away. */
-.intro.is-go {
-  animation: intro-wipe 0.55s cubic-bezier(0.7, 0, 0.2, 1) 0.95s both;
-}
-.intro.is-go .intro-actions {
-  opacity: 0;
-  pointer-events: none;
-}
-.intro.is-go .intro-word {
-  animation: intro-launch 1.05s cubic-bezier(0.6, 0, 0.9, 0.4) both;
-}
-.intro.is-go .intro-streaks span {
   animation: intro-streak 0.5s cubic-bezier(0.3, 0, 0.7, 1) both;
 }
-.intro.is-go .intro-streaks span:nth-child(1) { animation-delay: 0.3s; }
-.intro.is-go .intro-streaks span:nth-child(2) { animation-delay: 0.42s; }
-.intro.is-go .intro-streaks span:nth-child(3) { animation-delay: 0.36s; }
-.intro.is-go .intro-streaks span:nth-child(4) { animation-delay: 0.5s; }
-.intro.is-go .intro-streaks span:nth-child(5) { animation-delay: 0.44s; }
+.intro-streaks span:nth-child(1) { top: 24%; animation-delay: 1.2s; }
+.intro-streaks span:nth-child(2) { top: 39%; width: 62vw; animation-delay: 1.32s; }
+.intro-streaks span:nth-child(3) { top: 55%; animation-delay: 1.26s; background: linear-gradient(90deg, transparent, var(--cobalt-on-night), transparent); }
+.intro-streaks span:nth-child(4) { top: 68%; width: 54vw; animation-delay: 1.4s; }
+.intro-streaks span:nth-child(5) { top: 82%; width: 36vw; animation-delay: 1.34s; }
 
-@keyframes intro-launch {
-  0% { transform: translateX(0) skewX(0); filter: blur(0); }
-  38% { transform: translateX(-5vw) skewX(5deg); filter: blur(0); }
+/* Speeds in from the left, settles, holds a beat, leans back, then speeds off to the right. */
+@keyframes intro-pass {
+  0% { transform: translateX(-120vw) skewX(-22deg); filter: blur(10px); animation-timing-function: cubic-bezier(0.1, 0.7, 0.2, 1); }
+  30% { transform: translateX(0) skewX(0); filter: blur(0); }
+  56% { transform: translateX(0) skewX(0); filter: blur(0); animation-timing-function: ease-in-out; }
+  68% { transform: translateX(-4vw) skewX(5deg); filter: blur(0); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
   100% { transform: translateX(130vw) skewX(-24deg); filter: blur(10px); }
 }
 @keyframes intro-streak {

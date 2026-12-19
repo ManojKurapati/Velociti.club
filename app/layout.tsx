@@ -47,8 +47,9 @@ export const metadata: Metadata = {
 
 // Runs before first paint: restores announcement dismissal and cookie choice, arms scroll
 // reveals and starts the one-time hero animation (skipped for reduced motion). On the first
-// page of a browser session it shows the intro screen instead; the intro starts the hero
-// animation when it closes. If the intro never becomes interactive, it is removed after 5s.
+// page of a browser session it plays the intro (see components/site/Intro.tsx) first, then
+// starts the hero animation as the intro wipes away.
+const INTRO_MS = 2200;
 const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem(${JSON.stringify(
   ANNOUNCE_KEY,
 )})===${JSON.stringify(announcement.id)})d.setAttribute('data-announce-dismissed','');if(localStorage.getItem(${JSON.stringify(
@@ -57,8 +58,10 @@ const bootScript = `(function(){var d=document.documentElement;try{if(localStora
 d.classList.add('js-reveal');setTimeout(function(){if(!d.hasAttribute('data-reveal-ready'))d.classList.remove('js-reveal')},4000);
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,intro=false;
 try{intro=!rm&&!sessionStorage.getItem(${JSON.stringify(INTRO_KEY)})}catch(e){}
-if(intro){d.setAttribute('data-intro','');setTimeout(function(){if(!d.hasAttribute('data-intro-ready'))d.removeAttribute('data-intro')},5000)}
-else if(location.pathname==='/'&&!rm){d.classList.add('hero-animate');setTimeout(function(){d.classList.remove('hero-animate')},4200)}})();`;
+function hero(){if(location.pathname==='/'&&!rm){d.classList.add('hero-animate');setTimeout(function(){d.classList.remove('hero-animate')},4200)}}
+if(intro){try{sessionStorage.setItem(${JSON.stringify(INTRO_KEY)},'1')}catch(e){}
+d.setAttribute('data-intro','');setTimeout(hero,${INTRO_MS - 550});setTimeout(function(){d.removeAttribute('data-intro')},${INTRO_MS})}
+else hero()})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
