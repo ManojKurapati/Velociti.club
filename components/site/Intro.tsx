@@ -17,18 +17,26 @@ function playFlyBy() {
   if (!Ctx) return;
   const ctx = new Ctx();
   const t = ctx.currentTime + 0.02;
-  const pass = t + 0.5; // the moment the car is level with the listener
-  const end = t + 1.7;
+  const pass = t + 0.8; // the moment the car is level with the listener
+  const end = t + 3.4; // the tail carries on as the site opens
 
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, t);
-  master.gain.exponentialRampToValueAtTime(0.32, pass);
+  master.gain.exponentialRampToValueAtTime(0.9, pass);
+  master.gain.exponentialRampToValueAtTime(0.32, pass + 0.9);
   master.gain.exponentialRampToValueAtTime(0.0001, end);
 
   const pan = ctx.createStereoPanner();
   pan.pan.setValueAtTime(-0.85, t);
-  pan.pan.linearRampToValueAtTime(0.9, t + 1.1);
-  master.connect(pan).connect(ctx.destination);
+  pan.pan.linearRampToValueAtTime(0.9, pass + 0.7);
+  // The limiter keeps the louder peak from distorting on small speakers.
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -8;
+  limiter.knee.value = 6;
+  limiter.ratio.value = 12;
+  limiter.attack.value = 0.003;
+  limiter.release.value = 0.2;
+  master.connect(pan).connect(limiter).connect(ctx.destination);
 
   // Soft clipping gives the oscillators an engine's rasp.
   const shaper = ctx.createWaveShaper();
@@ -59,15 +67,15 @@ function playFlyBy() {
     gain.gain.value = level;
     osc.frequency.setValueAtTime(210 * ratio, t);
     osc.frequency.exponentialRampToValueAtTime(640 * ratio, pass);
-    osc.frequency.exponentialRampToValueAtTime(410 * ratio, pass + 0.22);
-    osc.frequency.exponentialRampToValueAtTime(260 * ratio, end);
+    osc.frequency.exponentialRampToValueAtTime(410 * ratio, pass + 0.25);
+    osc.frequency.exponentialRampToValueAtTime(230 * ratio, end);
     osc.connect(gain).connect(shaper);
     osc.start(t);
     osc.stop(end + 0.05);
   }
 
   // Rush of air as it goes by.
-  const length = Math.ceil(ctx.sampleRate * 1.8);
+  const length = Math.ceil(ctx.sampleRate * 3.6);
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
@@ -87,7 +95,7 @@ function playFlyBy() {
   noise.start(t);
   noise.stop(end + 0.05);
 
-  window.setTimeout(() => void ctx.close().catch(() => {}), 2200);
+  window.setTimeout(() => void ctx.close().catch(() => {}), 4000);
 }
 
 /**
