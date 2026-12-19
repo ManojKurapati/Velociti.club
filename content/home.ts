@@ -30,7 +30,7 @@ export const home = {
       { name: "Emersn", approved: true },
       { name: "JCS Info Solutions", approved: true },
       { name: "Bezvada Biomed", approved: true },
-      { name: "African Atlantic", approved: true },
+      { name: "africanatlantic", approved: true },
       { name: "Pohu Labs", approved: true },
       { name: "Xcelerate", approved: true },
       { name: "Lazard", approved: true },
