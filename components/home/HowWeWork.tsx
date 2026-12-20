@@ -35,7 +35,6 @@ function Panel({ index }: { index: number }) {
             How work flows
           </text>
         </svg>
-        <p className="text-[14px]">Every system, handoff and workaround, on one page.</p>
       </div>
     );
   }
