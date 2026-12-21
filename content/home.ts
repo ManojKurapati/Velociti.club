@@ -7,7 +7,7 @@ export const home = {
       "Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations.",
   },
   hero: {
-    eyebrow: "AI-native enterprise engineering",
+    eyebrow: "Intelligence Engineered",
     lines: ["Think Big.", "Think Different.", "Think Velociti."],
     subhead:
       "Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations.",

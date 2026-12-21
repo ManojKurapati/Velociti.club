@@ -12,7 +12,7 @@ export function ogKey(path: string) {
 /** Title and eyebrow for every page's generated OG card. */
 export function ogPages(): { path: string; title: string; eyebrow?: string }[] {
   return [
-    { path: "/", title: "Think Big. Think Different. Think Velociti.", eyebrow: "AI-native enterprise engineering" },
+    { path: "/", title: "Think Big. Think Different. Think Velociti.", eyebrow: "Intelligence Engineered" },
     { path: "/products", title: "Fabrik and FiBr. Two products, one governed foundation.", eyebrow: "Products" },
     { path: "/solutions", title: "Deploy agents where the work happens.", eyebrow: "Solutions" },
     { path: "/engineers", title: "Deployment is where enterprise AI is won.", eyebrow: "Forward Deployed Engineers" },
