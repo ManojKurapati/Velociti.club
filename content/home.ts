@@ -2,7 +2,7 @@
 
 export const home = {
   meta: {
-    title: "Velociti — AI-native enterprise engineering",
+    title: "Velociti — Intelligence Engineered",
     description:
       "Our forward-deployed engineers learn how your business actually runs, build AI agents around it, and harden them into production systems across finance, sales, marketing and operations.",
   },

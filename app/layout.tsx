@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Velociti — AI-native enterprise engineering",
+    default: "Velociti — Intelligence Engineered",
     template: "%s · Velociti",
   },
   description: site.description,

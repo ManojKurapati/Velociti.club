@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_repeat(4,1fr)]">
           <div className="max-w-[300px]">
             <Logo />
-            <p className="mt-4 text-[15px] leading-relaxed">AI-native enterprise engineering. Secure agents on the systems you already run.</p>
+            <p className="mt-4 text-[15px] leading-relaxed">Intelligence Engineered. Secure agents on the systems you already run.</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Social">
               {site.social.map((s) => (
                 <li key={s.href}>
